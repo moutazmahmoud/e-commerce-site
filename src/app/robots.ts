@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/", "/wishlist", "/cart", "/checkout"],
     },
-    sitemap: "https://nextshop.com/sitemap.xml",
+    sitemap: "https://shopmate-ai.vercel.app/sitemap.xml",
   };
 }

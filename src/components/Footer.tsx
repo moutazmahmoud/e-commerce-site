@@ -40,7 +40,7 @@ export default function Footer() {
               href="/"
               className="text-2xl font-black tracking-tight bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"
             >
-              NextShop
+              ShopMate
             </Link>
             <p className="max-w-xs text-sm font-medium leading-relaxed text-zinc-500 dark:text-zinc-400">
               {t("aboutText")}

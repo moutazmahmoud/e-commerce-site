@@ -9,7 +9,13 @@
     "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&q=80&w=800",
     "description_en": "Soft cotton tee made with high-quality material for comfort and style.",
     "description_ar": "تي شيرت قطني ناعم مصنوع من مواد عالية الجودة للراحة والأناقة.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "basics",
+      "cotton",
+      "everyday",
+      "summer"
+    ]
   },
   {
     "id": "p2",
@@ -21,7 +27,13 @@
     "image": "https://images.unsplash.com/photo-1624548140129-74786c5f1279?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8VGltZWxlc3MlMjBibHVlJTIwZGVuaW0lMjBqYWNrZXQlMjB3aXRoJTIwYXxlbnwwfHwwfHx8MA%3D%3D",
     "description_en": "Timeless blue denim jacket with a comfortable modern fit.",
     "description_ar": "جاكيت جينز أزرق خالد مع قصة عصرية مريحة.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "denim",
+      "jacket",
+      "casual",
+      "layering"
+    ]
   },
   {
     "id": "p3",
@@ -33,19 +45,35 @@
     "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800",
     "description_en": "High-fidelity sound with advanced noise cancellation technology.",
     "description_ar": "صوت عالي الدقة مع تقنية إلغاء الضوضاء المتقدمة.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "audio",
+      "music",
+      "noise cancelling",
+      "travel",
+      "commute",
+      "gift"
+    ]
   },
   {
     "id": "p4",
     "slug": "smart-watch",
     "name_en": "Smart Fitness Watch",
     "name_ar": "ساعة لياقة ذكية",
-    "price": 149.50,
+    "price": 149.5,
     "category": "electronics",
     "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=800",
     "description_en": "Track your daily activity, heart rate, and notifications.",
     "description_ar": "تتبع نشاطك اليومي، ومعدل ضربات القلب، والتنبيهات.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "fitness",
+      "running",
+      "health",
+      "gym",
+      "tracker",
+      "gift"
+    ]
   },
   {
     "id": "p5",
@@ -57,186 +85,700 @@
     "image": "https://images.unsplash.com/photo-1605812860427-4024433a70fd?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bGVhdGhlciUyMGJvb3RzfGVufDB8fDB8fHww",
     "description_en": "Handcrafted durable leather boots for all-terrain use.",
     "description_ar": "حذاء جلدي متين مصنوع يدوياً للاستخدام في جميع التضاريس.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "leather",
+      "winter",
+      "outdoor",
+      "boots"
+    ]
   },
   {
     "id": "p6",
     "slug": "canvas-backpack",
     "name_en": "Travel Canvas Backpack",
     "name_ar": "حقيبة ظهر قماشية للسفر",
-    "price": 45.00,
+    "price": 45,
     "category": "accessories",
     "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&q=80&w=800",
     "description_en": "Spacious and sturdy backpack perfect for students and travelers.",
     "description_ar": "حقيبة ظهر واسعة ومتينة مثالية للطلاب والمسافرين.",
-    "inStock": false
+    "inStock": false,
+    "tags": [
+      "travel",
+      "school",
+      "bag"
+    ]
   },
   {
     "id": "p7",
     "slug": "instant-camera",
     "name_en": "Polaroid Instant Camera",
     "name_ar": "كاميرا فورية بولارويد",
-    "price": 79.00,
+    "price": 79,
     "category": "electronics",
     "image": "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&q=80&w=800",
     "description_en": "Capture memories on the spot with vintage style filters.",
     "description_ar": "التقط الذكريات على الفور مع فلاتر الطراز الكلاسيكي.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "photography",
+      "gift",
+      "creative",
+      "party"
+    ]
   },
   {
     "id": "p8",
     "slug": "running-shoes",
     "name_en": "Pro Running Shoes",
     "name_ar": "حذاء جري احترافي",
-    "price": 110.00,
+    "price": 110,
     "category": "footwear",
     "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=800",
     "description_en": "Ultralight shoes with maximum cushioning for long runs.",
     "description_ar": "حذاء فائق الخفة مع وسائد قصوى للجري لمسافات طويلة.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "running",
+      "gym",
+      "sport",
+      "training"
+    ]
   },
   {
     "id": "p9",
     "slug": "classic-sunglasses",
     "name_en": "Aviator Sunglasses",
     "name_ar": "نظارات شمسية طيار",
-    "price": 25.00,
+    "price": 25,
     "category": "accessories",
     "image": "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&q=80&w=800",
     "description_en": "Stylish UV protection sunglasses with metal frame.",
     "description_ar": "نظارات شمسية أنيقة للحماية من الأشعة فوق البنفسجية بإطار معدني.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "summer",
+      "sun",
+      "beach",
+      "travel"
+    ]
   },
   {
     "id": "p10",
     "slug": "mechanical-keyboard",
     "name_en": "RGB Mechanical Keyboard",
     "name_ar": "لوحة مفاتيح ميكانيكية RGB",
-    "price": 120.00,
+    "price": 120,
     "category": "electronics",
     "image": "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?auto=format&fit=crop&q=80&w=800",
     "description_en": "Clicky switches and customizable lighting for gaming.",
     "description_ar": "مفاتيح ميكانيكية وإضاءة قابلة للتخصيص للألعاب.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "gaming",
+      "office",
+      "work",
+      "typing",
+      "setup"
+    ]
   },
   {
     "id": "p11",
     "slug": "wool-sweater",
     "name_en": "Winter Wool Sweater",
     "name_ar": "سترة صوفية شتوية",
-    "price": 55.00,
+    "price": 55,
     "category": "apparel",
     "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&q=80&w=800",
     "description_en": "Hand-knitted pure wool sweater for extreme warmth.",
     "description_ar": "سترة صوفية نقية محبوكة يدوياً لدفء فائق.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "winter",
+      "warm",
+      "wool",
+      "knit"
+    ]
   },
   {
     "id": "p12",
     "slug": "leather-wallet",
     "name_en": "Minimalist Wallet",
     "name_ar": "محفظة جلدية بسيطة",
-    "price": 35.00,
+    "price": 35,
     "category": "accessories",
     "image": "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&q=80&w=800",
     "description_en": "Slim genuine leather wallet for card storage.",
     "description_ar": "محفظة جلدية طبيعية نحيفة لتخزين البطاقات.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "leather",
+      "gift",
+      "men",
+      "everyday"
+    ]
   },
   {
     "id": "p13",
     "slug": "ceramic-mug",
     "name_en": "Handmade Ceramic Mug",
     "name_ar": "كوب سيراميك يدوي",
-    "price": 15.00,
+    "price": 15,
     "category": "accessories",
     "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&q=80&w=800",
     "description_en": "Artistic ceramic mug, dishwasher and microwave safe.",
     "description_ar": "كوب سيراميك فني، آمن للاستخدام في غسالة الأطباق والميكروويف.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "home",
+      "coffee",
+      "kitchen",
+      "gift"
+    ]
   },
   {
     "id": "p14",
     "slug": "cargo-pants",
     "name_en": "Urban Cargo Pants",
     "name_ar": "بنطال كارجو عصري",
-    "price": 65.00,
+    "price": 65,
     "category": "apparel",
     "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&q=80&w=800",
     "description_en": "Utility pants with multiple pockets for daily gear.",
     "description_ar": "بنطال عملي بجيوب متعددة للمعدات اليومية.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "casual",
+      "streetwear",
+      "outdoor"
+    ]
   },
   {
     "id": "p15",
     "slug": "laptop-sleeve",
     "name_en": "Leather Laptop Sleeve",
     "name_ar": "حقيبة لابتوب جلدية",
-    "price": 40.00,
+    "price": 40,
     "category": "accessories",
     "image": "https://images.unsplash.com/photo-1544731612-de7f96afe55f?auto=format&fit=crop&q=80&w=800",
     "description_en": "Elegant protection for 13-inch and 15-inch laptops.",
     "description_ar": "حماية أنيقة لأجهزة اللابتوب مقاس 13 و15 بوصة.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "work",
+      "laptop",
+      "office",
+      "leather",
+      "students"
+    ]
   },
   {
     "id": "p16",
     "slug": "sports-bra",
     "name_en": "Performance Sports Bra",
     "name_ar": "حمالة صدر رياضية",
-    "price": 30.00,
+    "price": 30,
     "category": "apparel",
-    "image": "https://images.unsplash.com/photo-1610016302534-6f67f1c968d8?auto=format&fit=crop&q=80&w=800",
+    "image": "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&q=80&w=800",
     "description_en": "High-impact support with moisture-wicking fabric.",
     "description_ar": "دعم عالي التأثير مع نسيج طارد للرطوبة.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "gym",
+      "yoga",
+      "running",
+      "women",
+      "sport"
+    ]
   },
   {
     "id": "p17",
     "slug": "scented-candle",
     "name_en": "Lavender Scented Candle",
     "name_ar": "شمعة معطرة باللافندر",
-    "price": 12.00,
+    "price": 12,
     "category": "accessories",
     "image": "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&q=80&w=800",
     "description_en": "Calming lavender scent for a relaxing home atmosphere.",
     "description_ar": "رائحة اللافندر المهدئة لجو منزلي مريح.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "home",
+      "relax",
+      "gift",
+      "decor"
+    ]
   },
   {
     "id": "p18",
     "slug": "gaming-mouse",
     "name_en": "Wireless Gaming Mouse",
     "name_ar": "ماوس ألعاب لاسلكي",
-    "price": 60.00,
+    "price": 60,
     "category": "electronics",
     "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&q=80&w=800",
     "description_en": "Ergonomic design with adjustable DPI settings.",
     "description_ar": "تصميم مريح مع إعدادات DPI قابلة للتعديل.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "gaming",
+      "office",
+      "wireless",
+      "setup"
+    ]
   },
   {
     "id": "p19",
     "slug": "tote-bag",
     "name_en": "Organic Cotton Tote",
     "name_ar": "حقيبة تسوق قطنية عضوية",
-    "price": 10.00,
+    "price": 10,
     "category": "accessories",
     "image": "https://images.unsplash.com/photo-1591348115749-c466500ad68a?auto=format&fit=crop&q=80&w=800",
     "description_en": "Eco-friendly reusable bag for groceries and more.",
     "description_ar": "حقيبة صديقة للبيئة قابلة لإعادة الاستخدام للبقالة وغيرها.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "eco",
+      "shopping",
+      "beach",
+      "everyday"
+    ]
   },
   {
     "id": "p20",
     "slug": "white-sneakers",
     "name_en": "Minimalist White Sneakers",
     "name_ar": "حذاء رياضي أبيض بسيط",
-    "price": 75.00,
+    "price": 75,
     "category": "footwear",
     "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&q=80&w=800",
     "description_en": "Clean design sneakers that go with any outfit.",
     "description_ar": "حذاء رياضي بتصميم نظيف يتماشى مع أي ملابس.",
-    "inStock": true
+    "inStock": true,
+    "tags": [
+      "casual",
+      "everyday",
+      "white",
+      "minimal"
+    ]
+  },
+  {
+    "id": "p21",
+    "slug": "crochet-knit-top",
+    "name_en": "Crochet Knit Top",
+    "name_ar": "بلوزة كروشيه",
+    "price": 42,
+    "category": "apparel",
+    "image": "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Light hand-knit top with fringe hem, great for warm evenings.",
+    "description_ar": "بلوزة كروشيه خفيفة بأطراف مهدبة، مناسبة لأمسيات الصيف.",
+    "inStock": true,
+    "tags": [
+      "summer",
+      "women",
+      "beach",
+      "boho"
+    ]
+  },
+  {
+    "id": "p22",
+    "slug": "trail-hiking-backpack",
+    "name_en": "Trail Hiking Backpack",
+    "name_ar": "شنطة ظهر للهايكنج",
+    "price": 95,
+    "category": "accessories",
+    "image": "https://images.unsplash.com/photo-1491637639811-60e2756cc1c7?auto=format&fit=crop&q=80&w=800",
+    "description_en": "28L water-resistant backpack with padded straps and laptop sleeve.",
+    "description_ar": "شنطة ظهر 28 لتر مقاومة للمياه بأحزمة مبطنة وجيب للابتوب.",
+    "inStock": true,
+    "tags": [
+      "hiking",
+      "travel",
+      "outdoor",
+      "camping",
+      "bag"
+    ]
+  },
+  {
+    "id": "p23",
+    "slug": "classic-analog-watch",
+    "name_en": "Classic Analog Watch",
+    "name_ar": "ساعة كلاسيك",
+    "price": 85,
+    "category": "accessories",
+    "image": "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Minimal stainless steel watch with a genuine leather strap.",
+    "description_ar": "ساعة بسيطة من الستانلس ستيل بسوار جلد طبيعي.",
+    "inStock": true,
+    "tags": [
+      "gift",
+      "watch",
+      "formal",
+      "men",
+      "women"
+    ]
+  },
+  {
+    "id": "p24",
+    "slug": "slim-fit-jeans",
+    "name_en": "Slim Fit Jeans",
+    "name_ar": "جينز سليم فيت",
+    "price": 59,
+    "category": "apparel",
+    "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Stretch denim jeans with a modern slim cut.",
+    "description_ar": "بنطلون جينز مرن بقصة سليم عصرية.",
+    "inStock": true,
+    "tags": [
+      "denim",
+      "casual",
+      "everyday",
+      "men"
+    ]
+  },
+  {
+    "id": "p25",
+    "slug": "smartwatch-pro",
+    "name_en": "Smartwatch Pro",
+    "name_ar": "ساعة ذكية برو",
+    "price": 249,
+    "category": "electronics",
+    "image": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&q=80&w=800",
+    "description_en": "AMOLED smartwatch with GPS, heart-rate and 7-day battery.",
+    "description_ar": "ساعة ذكية بشاشة AMOLED وGPS وقياس النبض وبطارية 7 أيام.",
+    "inStock": true,
+    "tags": [
+      "fitness",
+      "running",
+      "gps",
+      "health",
+      "gift",
+      "tracker"
+    ]
+  },
+  {
+    "id": "p26",
+    "slug": "leather-biker-jacket",
+    "name_en": "Leather Biker Jacket",
+    "name_ar": "جاكيت جلد",
+    "price": 189,
+    "category": "apparel",
+    "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Soft lambskin biker jacket with silver hardware.",
+    "description_ar": "جاكيت جلد ناعم بتصميم البايكر وسوست فضية.",
+    "inStock": true,
+    "tags": [
+      "winter",
+      "leather",
+      "jacket",
+      "men",
+      "women"
+    ]
+  },
+  {
+    "id": "p27",
+    "slug": "everyday-fleece-hoodie",
+    "name_en": "Everyday Fleece Hoodie",
+    "name_ar": "هودي فليس",
+    "price": 49,
+    "category": "apparel",
+    "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Brushed fleece hoodie with a roomy kangaroo pocket.",
+    "description_ar": "هودي فليس ناعم بجيب أمامي واسع.",
+    "inStock": true,
+    "tags": [
+      "winter",
+      "warm",
+      "casual",
+      "hoodie"
+    ]
+  },
+  {
+    "id": "p28",
+    "slug": "trail-running-sneakers",
+    "name_en": "Trail Running Sneakers",
+    "name_ar": "كوتشي جري للطرق الوعرة",
+    "price": 119,
+    "category": "footwear",
+    "image": "https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Grippy outsole and breathable mesh for off-road runs.",
+    "description_ar": "نعل ثابت وشبك يسمح بالتهوية للجري في الطرق الوعرة.",
+    "inStock": true,
+    "tags": [
+      "running",
+      "trail",
+      "hiking",
+      "sport",
+      "outdoor"
+    ]
+  },
+  {
+    "id": "p29",
+    "slug": "true-wireless-earbuds",
+    "name_en": "True Wireless Earbuds",
+    "name_ar": "سماعات أذن لاسلكية",
+    "price": 89,
+    "category": "electronics",
+    "image": "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Sweat-resistant earbuds with 24h battery in the case.",
+    "description_ar": "سماعات أذن مقاومة للعرق وبطارية 24 ساعة مع العلبة.",
+    "inStock": true,
+    "tags": [
+      "audio",
+      "running",
+      "gym",
+      "commute",
+      "wireless",
+      "gift"
+    ]
+  },
+  {
+    "id": "p30",
+    "slug": "red-leather-handbag",
+    "name_en": "Red Leather Handbag",
+    "name_ar": "شنطة يد جلد حمراء",
+    "price": 129,
+    "category": "accessories",
+    "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Structured top-handle bag in polished red leather.",
+    "description_ar": "شنطة يد جلد أحمر لامع بتصميم كلاسيكي.",
+    "inStock": true,
+    "tags": [
+      "gift",
+      "women",
+      "bag",
+      "formal",
+      "leather"
+    ]
+  },
+  {
+    "id": "p31",
+    "slug": "classic-baseball-cap",
+    "name_en": "Classic Baseball Cap",
+    "name_ar": "كاب كلاسيك",
+    "price": 18,
+    "category": "accessories",
+    "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Breathable cotton cap with an adjustable strap.",
+    "description_ar": "كاب قطن مريح بحزام قابل للتعديل.",
+    "inStock": true,
+    "tags": [
+      "summer",
+      "sun",
+      "sport",
+      "casual"
+    ]
+  },
+  {
+    "id": "p32",
+    "slug": "woven-straw-bag",
+    "name_en": "Woven Straw Bag",
+    "name_ar": "شنطة خوص",
+    "price": 55,
+    "category": "accessories",
+    "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Hand-woven straw bag, a summer and beach favourite.",
+    "description_ar": "شنطة خوص مصنوعة يدويًا، مناسبة للصيف والبحر.",
+    "inStock": true,
+    "tags": [
+      "summer",
+      "beach",
+      "women",
+      "bag",
+      "travel"
+    ]
+  },
+  {
+    "id": "p33",
+    "slug": "ultraslim-laptop-14",
+    "name_en": "UltraSlim Laptop 14\"",
+    "name_ar": "لابتوب ألترا سليم 14 بوصة",
+    "price": 899,
+    "category": "electronics",
+    "image": "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&q=80&w=800",
+    "description_en": "14-inch laptop, 16GB RAM, 512GB SSD, 1.2kg.",
+    "description_ar": "لابتوب 14 بوصة، رام 16 جيجا، SSD 512، وزنه 1.2 كيلو.",
+    "inStock": true,
+    "tags": [
+      "work",
+      "students",
+      "laptop",
+      "office",
+      "travel"
+    ]
+  },
+  {
+    "id": "p34",
+    "slug": "oxford-dress-shirt",
+    "name_en": "Oxford Dress Shirt",
+    "name_ar": "قميص أكسفورد",
+    "price": 45,
+    "category": "apparel",
+    "image": "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Crisp cotton oxford shirt for office and formal days.",
+    "description_ar": "قميص قطن أكسفورد للشغل والمناسبات الرسمية.",
+    "inStock": true,
+    "tags": [
+      "office",
+      "formal",
+      "work",
+      "men",
+      "shirt"
+    ]
+  },
+  {
+    "id": "p35",
+    "slug": "air-cushion-runners",
+    "name_en": "Air Cushion Runners",
+    "name_ar": "كوتشي جري بوسادة هوائية",
+    "price": 135,
+    "category": "footwear",
+    "image": "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Max-cushion road running shoes for long distances.",
+    "description_ar": "كوتشي جري مريح جدًا للمسافات الطويلة.",
+    "inStock": true,
+    "tags": [
+      "running",
+      "marathon",
+      "sport",
+      "gym",
+      "training"
+    ]
+  },
+  {
+    "id": "p36",
+    "slug": "eco-yoga-mat",
+    "name_en": "Eco Yoga Mat",
+    "name_ar": "مات يوجا صديق للبيئة",
+    "price": 35,
+    "category": "accessories",
+    "image": "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?auto=format&fit=crop&q=80&w=800",
+    "description_en": "6mm non-slip natural rubber mat with carry strap.",
+    "description_ar": "مات يوجا 6 مم من المطاط الطبيعي ضد الانزلاق.",
+    "inStock": true,
+    "tags": [
+      "yoga",
+      "gym",
+      "fitness",
+      "home",
+      "women"
+    ]
+  },
+  {
+    "id": "p37",
+    "slug": "insulated-steel-bottle",
+    "name_en": "Insulated Steel Bottle",
+    "name_ar": "زجاجة مياه حافظة",
+    "price": 22,
+    "category": "accessories",
+    "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Keeps drinks cold 24h or hot 12h. 750ml.",
+    "description_ar": "تحافظ على المشروب باردًا 24 ساعة أو سخنًا 12 ساعة. 750 مل.",
+    "inStock": true,
+    "tags": [
+      "gym",
+      "running",
+      "hiking",
+      "eco",
+      "travel",
+      "gift"
+    ]
+  },
+  {
+    "id": "p38",
+    "slug": "noise-cancelling-earbuds",
+    "name_en": "Noise-Cancelling Earbuds",
+    "name_ar": "سماعات عزل ضوضاء",
+    "price": 129,
+    "category": "electronics",
+    "image": "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Active noise cancelling earbuds with transparency mode.",
+    "description_ar": "سماعات بعزل ضوضاء نشط ووضع الاستماع للمحيط.",
+    "inStock": true,
+    "tags": [
+      "audio",
+      "travel",
+      "commute",
+      "noise cancelling",
+      "wireless"
+    ]
+  },
+  {
+    "id": "p39",
+    "slug": "rose-gold-bracelet",
+    "name_en": "Rose Gold Bracelet",
+    "name_ar": "أسورة روز جولد",
+    "price": 65,
+    "category": "accessories",
+    "image": "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Delicate rose gold plated bracelet in a gift box.",
+    "description_ar": "أسورة رقيقة مطلية روز جولد في علبة هدية.",
+    "inStock": true,
+    "tags": [
+      "gift",
+      "jewelry",
+      "women",
+      "formal",
+      "wedding"
+    ]
+  },
+  {
+    "id": "p40",
+    "slug": "navy-tailored-suit",
+    "name_en": "Navy Tailored Suit",
+    "name_ar": "بدلة كحلي",
+    "price": 249,
+    "category": "apparel",
+    "image": "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Two-piece slim suit in breathable wool blend.",
+    "description_ar": "بدلة قطعتين سليم من خليط صوف خفيف.",
+    "inStock": true,
+    "tags": [
+      "formal",
+      "wedding",
+      "office",
+      "men",
+      "suit"
+    ]
+  },
+  {
+    "id": "p41",
+    "slug": "crewneck-sweatshirt",
+    "name_en": "Crewneck Sweatshirt",
+    "name_ar": "سويت شيرت",
+    "price": 39,
+    "category": "apparel",
+    "image": "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Heavyweight cotton crewneck in clean white.",
+    "description_ar": "سويت شيرت قطن تقيل باللون الأبيض.",
+    "inStock": true,
+    "tags": [
+      "winter",
+      "casual",
+      "basics",
+      "everyday"
+    ]
+  },
+  {
+    "id": "p42",
+    "slug": "leather-daypack",
+    "name_en": "Leather Daypack",
+    "name_ar": "شنطة ظهر جلد",
+    "price": 139,
+    "category": "accessories",
+    "image": "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?auto=format&fit=crop&q=80&w=800",
+    "description_en": "Vintage leather backpack that fits a 15\" laptop.",
+    "description_ar": "شنطة ظهر جلد كلاسيك تكفي لابتوب 15 بوصة.",
+    "inStock": true,
+    "tags": [
+      "work",
+      "travel",
+      "leather",
+      "bag",
+      "students",
+      "gift"
+    ]
   }
 ]

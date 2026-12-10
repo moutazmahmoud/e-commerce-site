@@ -1,0 +1,30 @@
+{
+  "shipping": {
+    "en": "Free standard shipping on orders over $50 (3-5 business days). Orders under $50 ship for $4.99. Express delivery (1-2 business days) costs $12.99. Orders placed before 2 pm ship the same day.",
+    "ar": "الشحن العادي مجاني للطلبات التي تتجاوز 50 دولارًا (من 3 إلى 5 أيام عمل)، والطلبات الأقل من 50 دولارًا رسوم شحنها 4.99 دولار. الشحن السريع (يوم إلى يومين) بسعر 12.99 دولار. الطلبات قبل الساعة 2 ظهرًا تُشحن في اليوم نفسه."
+  },
+  "returns": {
+    "en": "Returns are free within 30 days of delivery if the item is unused and in its original packaging. Start a return from your order page; refunds reach your card within 5-7 business days. Opened earbuds and personalised items can't be returned for hygiene reasons.",
+    "ar": "الإرجاع مجاني خلال 30 يومًا من الاستلام إذا كان المنتج غير مستخدم وفي عبوته الأصلية. ابدأ الإرجاع من صفحة الطلب، ويصل المبلغ إلى بطاقتك خلال 5 إلى 7 أيام عمل. لا يمكن إرجاع السماعات المفتوحة والمنتجات المخصصة لأسباب صحية."
+  },
+  "warranty": {
+    "en": "Electronics carry a 2-year manufacturer warranty. Watches, bags and footwear have a 1-year warranty against manufacturing defects. Normal wear and accidental damage are not covered.",
+    "ar": "الإلكترونيات عليها ضمان من الشركة المصنعة لمدة سنتين. الساعات والحقائب والأحذية عليها ضمان سنة ضد عيوب الصناعة. لا يشمل الضمان الاستهلاك العادي أو الكسر العرضي."
+  },
+  "payment": {
+    "en": "We accept Visa, Mastercard, Apple Pay and cash on delivery. Orders over $100 can be split into 4 interest-free payments.",
+    "ar": "نقبل فيزا وماستركارد وApple Pay والدفع عند الاستلام. ويمكن تقسيط الطلبات التي تتجاوز 100 دولار على 4 دفعات بدون فوائد."
+  },
+  "sizing": {
+    "en": "Apparel runs true to size; if you're between sizes, size up for a relaxed fit. Footwear is in EU sizes 36-46. Free size exchanges within 30 days.",
+    "ar": "مقاسات الملابس مطابقة للمعتاد، وإذا كنت بين مقاسين فاختر الأكبر لراحة أكثر. الأحذية بالمقاسات الأوروبية من 36 إلى 46. استبدال المقاس مجاني خلال 30 يومًا."
+  },
+  "orders": {
+    "en": "You'll get a tracking link by email as soon as your order ships. You can change or cancel an order within 1 hour of placing it.",
+    "ar": "يصلك رابط التتبع بالبريد الإلكتروني فور شحن الطلب. يمكنك تعديل الطلب أو إلغاؤه خلال ساعة من تقديمه."
+  },
+  "contact": {
+    "en": "Support is available 9 am-9 pm (Cairo time), 7 days a week, at support@shopmate.example or through the Contact page.",
+    "ar": "خدمة العملاء متاحة من 9 صباحًا حتى 9 مساءً بتوقيت القاهرة طوال الأسبوع، عبر support@shopmate.example أو من صفحة اتصل بنا."
+  }
+}

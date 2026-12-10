@@ -13,6 +13,7 @@ import {
   Heart,
   ChevronDown,
   ArrowRight,
+  Sparkles,
 } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -68,11 +69,11 @@ export default function Header() {
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <div className="flex items-center gap-4 md:gap-8 w-full justify-between">
           <div className="flex items-center gap-4">
-            <Link
-              href="/"
-              className="text-xl font-extrabold tracking-tight bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"
-            >
-              NextShop
+            <Link href="/" className="flex items-center gap-2 text-xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600 text-white shadow-lg shadow-violet-600/30">
+                <Sparkles className="h-4 w-4" />
+              </span>
+              ShopMate
             </Link>
           </div>
 

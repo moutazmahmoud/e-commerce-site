@@ -1,85 +1,68 @@
-# NextShop 🚀
+# ShopMate: AI Shopping Assistant Store
 
-NextShop is a premium, localized e-commerce mini-application built with high performance and accessibility in mind. It features a cinematic user experience, full multi-language support (English & Arabic), and professional-grade SEO implementation.
+A bilingual (English / Arabic) e-commerce store with a built-in AI shopping assistant. Shoppers describe what they need in their own words ("a gift for a runner under $150"), and the assistant searches the real catalog, explains its picks and lets them add products to the cart from the chat.
 
-## 🛠️ Tech Stack
+**Live demo:** https://shopmate-ai.vercel.app
 
-- **Framework**: [Next.js 16.1.6](https://nextjs.org/) (App Router, Turbopack)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
-- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
-- **State Management**: [Zustand](https://zustand-demo.pmnd.rs/) (Persisted)
-- **Internationalization**: [next-intl](https://next-intl-docs.vercel.app/) (RTL Support)
-- **Forms & Validation**: [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/)
-- **Icons**: [Lucide React](https://lucide.dev/)
+![ShopMate home page with the assistant open](docs/screenshots/chat-gift.jpg)
 
-### Tradeoffs & Decisions
+## What the assistant does
 
-- **Zustand over Redux**: Chosen for its minimal boilerplate and ease of persistence in a containerized environment.
-- **Server Components by Default**: Leveraged Next.js App Router to reduce client-side JS and improve FCP (First Contentful Paint).
-- **Client-Side State for Logic**: Used `useWishlistStore` and `useCartStore` with `mounted` checks to prevent hydration mismatches while maintaining persistent user data.
+- **Finds products from the catalog only.** The model calls a `search_products` tool (keywords, category, price range) and may only recommend items that tool returns. Every recommendation becomes a product card with an Add to cart button.
+- **Answers store questions from the store's own policies.** Shipping, returns, warranty, payment, sizing and order questions go through a `get_store_info` tool, so answers quote the policy instead of guessing.
+- **Knows the page you're on.** "Ask ShopMate about this" on a product page sends the product as context.
+- **Speaks English and Arabic**, matching the site language, with full RTL layout.
+- **Never breaks the demo.** With no API key, after the daily limit, or if the provider fails, it falls back to a keyword search over the same catalog and policies, and tells the shopper it's in quick-search mode.
+- **Guards against abuse:** message length and history limits, per-visitor and daily caps, and a system prompt that keeps it on shopping topics.
 
-## 🚀 Getting Started
+| Product page | Arabic (RTL) | Mobile |
+| --- | --- | --- |
+| ![Product page](docs/screenshots/product-ask.jpg) | ![Arabic home](docs/screenshots/home-ar.jpg) | ![Mobile chat](docs/screenshots/mobile-chat.jpg) |
 
-### Prerequisites
+## Any OpenAI-compatible provider
 
-- Node.js 18.17 or later
-- npm or yarn
+The assistant talks to the standard `/chat/completions` API with tool calling, so switching providers is one environment variable:
 
-### Installation
+| `AI_PROVIDER` | Default model | Notes |
+| --- | --- | --- |
+| `groq` (default) | `openai/gpt-oss-120b` | Free tier, no credit card |
+| `gemini` | `gemini-flash-latest` | Free tier |
+| `openai` | `gpt-4.1-mini` | Paid |
 
-1. Clone the repository:
+Set `AI_MODEL` or `AI_BASE_URL` to use any other model or compatible endpoint.
 
-   ```bash
-   git clone <repository-url>
-   cd NextCommerceMini
-   ```
+## Tech stack
 
-2. Install dependencies:
+- **Next.js 16** (App Router, Route Handlers), **React 19**, **TypeScript**
+- **Tailwind CSS 4**
+- **next-intl** for English / Arabic with RTL
+- **Zustand** (persisted) for cart, wishlist and chat state
+- **React Hook Form + Zod** for checkout and auth forms
+- SEO: per-product metadata, JSON-LD (Product, BreadcrumbList), sitemap and robots
 
-   ```bash
-   npm install
-   ```
+## Project structure
 
-3. Run the development server:
+```
+src/
+  app/api/assistant/route.ts   # validation, limits, fallback, product-tag parsing
+  lib/assistant/llm.ts         # provider presets, system prompt, tool-calling loop
+  lib/assistant/catalog.ts     # bilingual product search and policy lookup
+  lib/assistant/offline.ts     # keyword-search answers used without a model
+  components/assistant/        # chat panel, hero ask bar, "ask about this" button
+  data/products.json           # 42 products in 4 categories (EN/AR)
+  data/store-info.json         # store policies (EN/AR)
+```
 
-   ```bash
-   npm run dev
-   ```
+## Run it locally
 
-4. Open [http://localhost:3000](http://localhost:3000) with your browser.
+```bash
+npm install
+cp .env.example .env.local   # optional: add a free Groq key to AI_API_KEY
+npm run dev
+```
 
-## 📈 SEO & Performance Checklist
+Open http://localhost:3000. Without a key, the assistant runs in keyword-search mode.
 
-- [x] **Semantic HTML**: Proper use of `<header>`, `<main>`, `<footer>`, and heading hierarchy (`h1`-`h4`).
-- [x] **Localized Meta Tags**: Dynamic `title` and `description` for every page in English and Arabic.
-- [x] **Social Previews**: Full OpenGraph and Twitter card support.
-- [x] **Structured Data (JSON-LD)**:
-  - [x] `Product` schema for rich search results.
-  - [x] `BreadcrumbList` for enhanced site navigation in search engines.
-- [x] **Image Optimization**: Fully utilized `next/image` for lazy loading and modern formats.
-- [x] **RTL Support**: Native Arabic support with fluid layout transitions.
-- [x] **Performance**: Optimized for high Lighthouse scores using Turbopack and Server Components.
-- [x] **Mobile First**: 100% responsive design across all viewports.
+## Notes
 
-## ✨ Key Features
-
-- **Wishlist**: Save favorite products with persistent storage.
-- **Shopping Cart**: Real-time cart management with local persistence.
-- **Categories Gallery**: High-impact visual discovery of product collections.
-- **Localized UI**: Complete translation of every component and validation message.
-- **Interactive Checkouts**: Seamless and intuitive checkout flow.
-
-
-## 📊 Lighthouse Results
-We take performance seriously. Here are our latest Lighthouse scores for the mobile experience:
-| Category | Score |
-| :--- | :--- |
-| **Performance** | 86 |
-| **Accessibility** | 94 |
-| **Best Practices** | 96 |
-| **SEO** | 100 |
-
-![Lighthouse Desktop Results](/public/docs/screenshots/Screenshot-desktop.png)
-![Lighthouse Mobile Results](/public/docs/screenshots/Screenshot-mobile.png)
-> [!NOTE]
-> Performance scores are based on the latest build using Turbopack and Image Optimization.
+This is a portfolio demo: products, prices and policies are sample data, login is simulated and checkout doesn't take payments.

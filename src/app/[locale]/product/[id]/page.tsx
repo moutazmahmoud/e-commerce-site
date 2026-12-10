@@ -8,6 +8,7 @@ import { Heart, ShieldCheck, Truck, RotateCcw } from "lucide-react";
 import { Metadata } from "next";
 import AddToCartButton from "@/components/AddToCartButton";
 import ToggleWishListButton from "@/components/ToggleWishListButton";
+import AskAboutButton from "@/components/assistant/AskAboutButton";
 
 interface ProductPageProps {
   params: Promise<{ id: string; locale: string }>;
@@ -29,19 +30,22 @@ export async function generateMetadata({
     title: `${name} | Store`,
     description: description,
     openGraph: {
-      title: `${name} | NextShop`,
+      title: `${name} | ShopMate`,
       description: description,
       images: [product.image],
       type: "article",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${name} | NextShop`,
+      title: `${name} | ShopMate`,
       description: description,
       images: [product.image],
     },
   };
 }
+
+// Unknown ids render the 404 page instead of failing on demand.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
@@ -80,11 +84,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
     sku: product.id,
     brand: {
       "@type": "Brand",
-      name: "NextShop",
+      name: "ShopMate",
     },
     offers: {
       "@type": "Offer",
-      url: `https://nextshop.com/${locale}/product/${product.id}`,
+      url: `https://shopmate-ai.vercel.app/${locale}/product/${product.id}`,
       priceCurrency: "USD",
       price: product.price,
       availability: product.inStock
@@ -101,19 +105,19 @@ export default async function ProductPage({ params }: ProductPageProps) {
         "@type": "ListItem",
         position: 1,
         name: locale === "ar" ? "الرئيسية" : "Home",
-        item: `https://nextshop.com/${locale}`,
+        item: `https://shopmate-ai.vercel.app/${locale}`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: product.category,
-        item: `https://nextshop.com/${locale}/category/${product.category.toLowerCase()}`,
+        item: `https://shopmate-ai.vercel.app/${locale}/category/${product.category.toLowerCase()}`,
       },
       {
         "@type": "ListItem",
         position: 3,
         name: name,
-        item: `https://nextshop.com/${locale}/product/${product.id}`,
+        item: `https://shopmate-ai.vercel.app/${locale}/product/${product.id}`,
       },
     ],
   };
@@ -162,16 +166,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <div className="flex flex-col gap-4 sm:flex-row">
             <AddToCartButton product={product} />
 
-            {/* <button
-                            disabled={!product.inStock}
-                            className="flex flex-1 items-center justify-center gap-2 rounded-full bg-blue-600 px-8 py-4 text-lg font-bold text-white transition-colors hover:bg-blue-700 disabled:bg-zinc-300"
-                            onClick={() => addItem(product)}
-                        >
-                            <ShoppingCart className="h-6 w-6" />
-                            Add to Cart
-                        </button> */}
-            <ToggleWishListButton product={product} />
+              <ToggleWishListButton product={product} />
           </div>
+
+          <AskAboutButton name={name} />
 
           {!product.inStock && (
             <p className="text-sm font-medium text-red-500">

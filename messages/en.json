@@ -112,7 +112,7 @@
     "subtitle": "Redefining the Future of Style",
     "description": "We believe that fashion and technology should go hand in hand. Our mission is to provide a curated selection of premium products that inspire confidence and empower your lifestyle.",
     "ourStory": "Our Story",
-    "storyText": "Founded in 2026, NextShop has quickly grown from a small dream to a global destination for trendsetters and tech enthusiasts alike. We pride ourselves on our commitment to quality, innovation, and customer satisfaction.",
+    "storyText": "Founded in 2026, ShopMate has quickly grown from a small dream to a global destination for trendsetters and tech enthusiasts alike. We pride ourselves on our commitment to quality, innovation, and customer satisfaction.",
     "values": {
       "title": "Our Values",
       "quality": "Quality First",
@@ -129,7 +129,7 @@
     "info": "Contact Information",
     "address": "123 Cairo, Egypt",
     "phone": "+1 (555) 000-0000",
-    "email": "support@NextShop.com",
+    "email": "support@shopmate.example",
     "form": {
       "title": "Send us a message",
       "name": "Full Name",
@@ -141,14 +141,14 @@
     }
   },
   "Footer": {
-    "about": "About NextShop",
+    "about": "About ShopMate",
     "aboutText": "Your premium destination for the latest in fashion and technology. We bring you the future of style, today.",
     "quickLinks": "Quick Links",
     "customerService": "Customer Service",
     "newsletter": "Join our Newsletter",
     "newsletterPlaceholder": "Enter your email",
     "subscribe": "Subscribe",
-    "copyright": "© 2026 NextShop. All rights reserved.",
+    "copyright": "© 2026 ShopMate. All rights reserved.",
     "links": {
       "privacy": "Privacy Policy",
       "terms": "Terms of Service",
@@ -167,5 +167,46 @@
     "title": "All Categories",
     "subtitle": "Discover our diverse range of product collections",
     "explore": "Explore"
+  },
+  "Assistant": {
+    "open": "Ask ShopMate",
+    "title": "ShopMate AI",
+    "subtitle": "Answers from this store's catalog and policies",
+    "close": "Close",
+    "reset": "New chat",
+    "send": "Send",
+    "thinking": "Thinking…",
+    "placeholder": "Ask for a product, a gift idea or a policy…",
+    "welcomeTitle": "Hi, I'm your shopping assistant 👋",
+    "welcome": "Tell me what you need and your budget. I'll search the catalog, compare options and you can add picks to your cart right here.",
+    "try": "Try asking",
+    "s1": "A gift for a runner under $150",
+    "s2": "Headphones for long flights",
+    "s3": "What's your return policy?",
+    "s4": "A warm outfit for winter",
+    "add": "Add",
+    "added": "Added",
+    "soldOut": "Sold out",
+    "error": "Sorry, something went wrong. Please try again.",
+    "disclaimer": "Demo store · AI answers can be wrong",
+    "offline": {
+      "no-key": "Quick search mode: keyword matches without the AI model.",
+      "limit": "Today's AI limit is reached, so this is a quick keyword search.",
+      "error": "The AI service didn't respond, so this is a quick keyword search."
+    },
+    "askAbout": "Ask ShopMate about this",
+    "askAboutPrompt": "Is the {name} a good choice, and what would go well with it?"
+  },
+  "Hero": {
+    "badge": "New · AI shopping assistant",
+    "title1": "Shop smarter.",
+    "title2": "Just ask.",
+    "description": "Describe what you need in your own words. ShopMate searches the catalog, compares prices and adds the best picks to your cart.",
+    "askPlaceholder": "e.g. a gift for a runner under $150",
+    "askButton": "Ask",
+    "or": "or",
+    "browse": "Browse categories",
+    "chatQ": "Gift for a runner under $150?",
+    "chatA": "Trail Running Sneakers fit: grippy, light, and $119."
   }
 }

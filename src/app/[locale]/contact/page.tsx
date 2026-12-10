@@ -87,7 +87,7 @@ export default function ContactPage() {
             {/* Placeholder for map or image */}
             <div className="mt-12 aspect-[16/9] w-full rounded-[2rem] bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center">
               <div className="text-zinc-400 font-bold uppercase tracking-widest italic opacity-20 text-4xl">
-                NextShop Map
+                ShopMate Map
               </div>
             </div>
           </div>

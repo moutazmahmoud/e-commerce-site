@@ -34,14 +34,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       },
     },
     openGraph: {
-      title: `${name} | NextShop`,
+      title: `${name} | ShopMate`,
       description,
       images: [{ url: category.image }],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${name} | NextShop`,
+      title: `${name} | ShopMate`,
       description,
       images: [category.image],
     },
@@ -49,6 +49,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // ─── Static paths ─────────────────────────────────────────────────────────────
+// Unknown ids render the 404 page instead of failing on demand.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
     categories.map((c) => ({
@@ -82,13 +85,13 @@ export default async function CategoryPage({ params }: Props) {
         "@type": "ListItem",
         position: 1,
         name: locale === "ar" ? "الرئيسية" : "Home",
-        item: `https://nextshop.com/${locale}`,
+        item: `https://shopmate-ai.vercel.app/${locale}`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: name,
-        item: `https://nextshop.com/${locale}/category/${slug}`,
+        item: `https://shopmate-ai.vercel.app/${locale}/category/${slug}`,
       },
     ],
   };

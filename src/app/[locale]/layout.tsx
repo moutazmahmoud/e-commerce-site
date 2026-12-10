@@ -7,6 +7,7 @@ import { routing } from "@/i18n/routing";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ShopAssistant from "@/components/assistant/ShopAssistant";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -27,10 +28,12 @@ export async function generateMetadata({
   const messages = (await getMessages()) as any;
   const t = messages.HomePage;
 
-  const title = "NextShop";
+  const title = "ShopMate";
+  const siteUrl = "https://shopmate-ai.vercel.app";
   const description = t.description;
 
   return {
+    metadataBase: new URL(siteUrl),
     title: {
       default: title,
       template: `%s | ${title}`,
@@ -39,7 +42,7 @@ export async function generateMetadata({
     openGraph: {
       title: title,
       description: description,
-      url: `https://nextshop.com/${locale}`,
+      url: `https://shopmate-ai.vercel.app/${locale}`,
       siteName: title,
       locale: locale,
       type: "website",
@@ -84,6 +87,7 @@ export default async function RootLayout({
             {children}
           </div>
           <Footer />
+          <ShopAssistant />
         </NextIntlClientProvider>
       </body>
     </html>

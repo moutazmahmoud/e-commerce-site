@@ -3,7 +3,7 @@ import categories from "@/data/categories.json";
 import products from "@/data/products.json";
 import { routing } from "@/i18n/routing";
 
-const baseUrl = "https://nextshop.com";
+const baseUrl = "https://shopmate-ai.vercel.app";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const locales = routing.locales;

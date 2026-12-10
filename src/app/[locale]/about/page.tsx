@@ -44,7 +44,7 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
           <div className="relative aspect-square overflow-hidden rounded-[3rem] bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
             <div className="absolute inset-0 flex items-center justify-center text-8xl grayscale opacity-20">
-              NextShop
+              ShopMate
             </div>
             <div className="absolute inset-0 bg-gradient-to-br from-blue-600/5 to-indigo-600/5" />
           </div>

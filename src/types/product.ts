@@ -9,4 +9,5 @@ export interface Product {
   description_en: string;
   description_ar: string;
   inStock: boolean;
+  tags?: string[];
 }
