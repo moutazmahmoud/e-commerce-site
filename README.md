@@ -29,7 +29,7 @@ The assistant talks to the standard `/chat/completions` API with tool calling, s
 | `gemini` | `gemini-flash-latest` | Free tier |
 | `openai` | `gpt-4.1-mini` | Paid |
 
-Set `AI_MODEL` or `AI_BASE_URL` to use any other model or compatible endpoint.
+Set `AI_MODEL` or `AI_BASE_URL` to use any other model or compatible endpoint. If a model hits its rate limit or is retired, the assistant moves on to the next model in `AI_FALLBACK_MODELS` (each preset has sensible defaults), so free-tier limits rarely surface to shoppers.
 
 ## Tech stack
 

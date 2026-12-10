@@ -13,21 +13,34 @@ import {
  * Any OpenAI-compatible chat API works. Groq and Gemini both have free tiers
  * that need no credit card, so the live demo costs nothing to run.
  */
-const PRESETS = {
-  groq: { baseUrl: "https://api.groq.com/openai/v1", model: "openai/gpt-oss-120b" },
-  gemini: { baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai", model: "gemini-flash-latest" },
-  openai: { baseUrl: "https://api.openai.com/v1", model: "gpt-4.1-mini" },
-} as const;
+const PRESETS: Record<string, { baseUrl: string; model: string; fallbacks: string[] }> = {
+  groq: {
+    baseUrl: "https://api.groq.com/openai/v1",
+    model: "openai/gpt-oss-120b",
+    // Free-tier limits are per model, so a busy model hands over to the next.
+    fallbacks: ["llama-3.3-70b-versatile", "meta-llama/llama-4-scout-17b-16e-instruct", "openai/gpt-oss-20b"],
+  },
+  gemini: {
+    baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
+    model: "gemini-flash-latest",
+    fallbacks: ["gemini-flash-lite-latest"],
+  },
+  openai: { baseUrl: "https://api.openai.com/v1", model: "gpt-4.1-mini", fallbacks: [] },
+};
 
 export function providerConfig() {
-  const name = (process.env.AI_PROVIDER ?? "groq") as keyof typeof PRESETS;
-  const preset = PRESETS[name] ?? PRESETS.groq;
+  const preset = PRESETS[process.env.AI_PROVIDER ?? "groq"] ?? PRESETS.groq;
   const apiKey = process.env.AI_API_KEY ?? process.env.GROQ_API_KEY;
   if (!apiKey) return null;
   return {
     apiKey,
     baseUrl: process.env.AI_BASE_URL ?? preset.baseUrl,
-    model: process.env.AI_MODEL ?? preset.model,
+    models: [
+      process.env.AI_MODEL ?? preset.model,
+      ...(process.env.AI_FALLBACK_MODELS !== undefined
+        ? process.env.AI_FALLBACK_MODELS.split(",").map((m) => m.trim()).filter(Boolean)
+        : preset.fallbacks),
+    ],
   };
 }
 
@@ -83,6 +96,7 @@ function systemPrompt(locale: Locale, context?: string) {
     "- When you recommend a product, write its name followed by its id tag in double brackets, e.g. Pro Running Shoes [[p8]]. The site shows a card with an Add to cart button for every tag.",
     "- Think about what the shopper really needs (who it is for, the occasion, the budget) before searching.",
     "- For vague or gift requests, search 2 or 3 times with different angles (e.g. for a gift for a wife: 'jewelry gift', 'handbag', 'watch gift') and compare all results before answering.",
+    "- Only state product facts that appear in the tool results (name, price, description, tags). Never add features, materials or specs.",
     "- Judge every result yourself and leave out weak matches, even if the search returned them. Gifts should feel like gifts: prefer items tagged gift, and never suggest underwear or sports bras as a gift unless asked.",
     "- Respect the budget strictly. Prefer in-stock items and mention when an item is out of stock.",
     "- Recommend 2 to 4 products, best first, with one short reason each that ties back to the request.",
@@ -120,10 +134,34 @@ export class ProviderError extends Error {
   }
 }
 
+// Errors where another model may still succeed: rate limits, a retired or
+// unknown model, malformed tool calls, overload.
+const RETRYABLE = new Set([400, 404, 413, 429, 500, 502, 503]);
+
 export async function askModel(history: ChatMessage[], locale: Locale, context?: string) {
   const cfg = providerConfig();
   if (!cfg) throw new ProviderError(0, "No API key configured");
 
+  let lastError: ProviderError | null = null;
+  for (const model of cfg.models) {
+    try {
+      return await converse(cfg, model, history, locale, context);
+    } catch (err) {
+      if (!(err instanceof ProviderError) || !RETRYABLE.has(err.status)) throw err;
+      console.warn("[assistant]", model, "failed with", err.status, "trying the next model");
+      lastError = err;
+    }
+  }
+  throw lastError ?? new ProviderError(503, "No model available");
+}
+
+async function converse(
+  cfg: { apiKey: string; baseUrl: string },
+  model: string,
+  history: ChatMessage[],
+  locale: Locale,
+  context?: string,
+) {
   const messages: ApiMessage[] = [{ role: "system", content: systemPrompt(locale, context) }, ...history];
 
   for (let round = 0; round < 4; round++) {
@@ -131,12 +169,14 @@ export async function askModel(history: ChatMessage[], locale: Locale, context?:
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${cfg.apiKey}` },
       body: JSON.stringify({
-        model: cfg.model,
+        model,
         messages,
         tools: TOOLS,
         tool_choice: "auto",
         temperature: 0.4,
         max_tokens: 1500,
+        // Reasoning models spend fewer tokens (and less free quota) on "low".
+        ...(model.includes("gpt-oss") ? { reasoning_effort: "low" } : {}),
       }),
       signal: AbortSignal.timeout(20_000),
     });
@@ -151,12 +191,14 @@ export async function askModel(history: ChatMessage[], locale: Locale, context?:
     if (msg.tool_calls?.length) {
       messages.push({ role: "assistant", content: msg.content ?? null, tool_calls: msg.tool_calls });
       for (const call of msg.tool_calls as ToolCall[]) {
-        console.info("[assistant] tool", call.function.name, call.function.arguments);
+        console.info("[assistant]", model, "tool", call.function.name, call.function.arguments);
         messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(runTool(call, locale)) });
       }
       continue;
     }
-    return String(msg.content ?? "").trim();
+    const text = String(msg.content ?? "").trim();
+    if (!text) throw new ProviderError(502, "Empty reply");
+    return text;
   }
-  throw new ProviderError(508, "Too many tool rounds");
+  throw new ProviderError(502, "Too many tool rounds");
 }
