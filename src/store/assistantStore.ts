@@ -6,6 +6,8 @@ export type AssistantMessage = {
   role: "user" | "assistant";
   content: string;
   productIds?: string[];
+  /** Help-center articles the answer was based on. */
+  sources?: { slug: string; title: string }[];
   mode?: "ai" | "offline";
   reason?: "no-key" | "limit" | "error";
 };

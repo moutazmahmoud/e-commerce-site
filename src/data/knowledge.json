@@ -1,0 +1,112 @@
+{
+ "docs": [
+  {
+   "slug": "shipping",
+   "topic": "shipping",
+   "title": {
+    "en": "Shipping & delivery",
+    "ar": "الشحن والتوصيل"
+   },
+   "body": {
+    "en": "## Shipping costs and times\nStandard shipping is free on orders over $50 and takes 3-5 business days. Orders under $50 ship for $4.99. Express delivery takes 1-2 business days and costs $12.99.\n\n## Same-day dispatch\nOrders placed before 2 pm (Cairo time) leave our warehouse the same day. Orders placed later, or on a public holiday, ship the next business day.\n\n## Where we deliver\nWe deliver across Egypt and to Saudi Arabia, the UAE, Kuwait, Qatar, Bahrain, Oman and Jordan. International orders take 5-9 business days and ship for $14.99, or free on orders over $150. Customs duties in the destination country are paid by the customer on delivery.\n\n## Delivery attempts\nThe courier calls before arriving and makes up to two delivery attempts. If both fail, the parcel is held at the nearest courier office for 5 days, then returned to us and refunded minus the shipping cost.",
+    "ar": "## تكلفة الشحن ومدته\nالشحن العادي مجاني للطلبات التي تتجاوز 50 دولارًا ويستغرق من 3 إلى 5 أيام عمل. الطلبات الأقل من 50 دولارًا رسوم شحنها 4.99 دولار. الشحن السريع يستغرق يومًا إلى يومين بسعر 12.99 دولار.\n\n## الشحن في اليوم نفسه\nالطلبات التي تصل قبل الساعة 2 ظهرًا (بتوقيت القاهرة) تخرج من المخزن في اليوم نفسه. الطلبات بعد ذلك أو في العطلات الرسمية تُشحن في يوم العمل التالي.\n\n## أماكن التوصيل\nنوصّل إلى جميع أنحاء مصر وإلى السعودية والإمارات والكويت وقطر والبحرين وعُمان والأردن. الطلبات الدولية تستغرق من 5 إلى 9 أيام عمل ورسوم شحنها 14.99 دولار، ومجانية للطلبات فوق 150 دولارًا. الرسوم الجمركية في بلد الوصول يدفعها العميل عند الاستلام.\n\n## محاولات التوصيل\nيتصل المندوب قبل الوصول ويحاول التوصيل مرتين. إذا فشلت المحاولتان يبقى الطرد في أقرب مكتب لشركة الشحن 5 أيام، ثم يعود إلينا ونرد المبلغ بعد خصم تكلفة الشحن."
+   }
+  },
+  {
+   "slug": "returns",
+   "topic": "returns",
+   "title": {
+    "en": "Returns & refunds",
+    "ar": "الإرجاع واسترداد المبلغ"
+   },
+   "body": {
+    "en": "## Return window\nReturns are free within 30 days of delivery, as long as the item is unused and in its original packaging with all tags attached.\n\n## How to start a return\nOpen your order page, choose the item and select \"Return item\". You'll get a prepaid label by email. Drop the parcel at any courier office or book a free pickup from your door.\n\n## Refunds\nOnce the item reaches our warehouse we inspect it within 2 business days. Card refunds reach your card within 5-7 business days. Cash on delivery orders are refunded by bank transfer or as store credit, whichever you prefer.\n\n## Items that can't be returned\nOpened earbuds and personalised items can't be returned for hygiene and customisation reasons. Gift cards are not refundable.\n\n## Exchanges\nSize exchanges are free within 30 days. For a different product, return the item and place a new order, so you get the new item faster.",
+    "ar": "## مدة الإرجاع\nالإرجاع مجاني خلال 30 يومًا من الاستلام، بشرط أن يكون المنتج غير مستخدم وفي عبوته الأصلية بكل الملصقات.\n\n## طريقة بدء الإرجاع\nافتح صفحة الطلب، واختر المنتج، ثم اضغط \"إرجاع المنتج\". ستصلك بوليصة شحن مدفوعة على بريدك. سلّم الطرد في أي مكتب لشركة الشحن أو احجز استلامًا مجانيًا من بابك.\n\n## استرداد المبلغ\nنفحص المنتج خلال يومي عمل من وصوله إلى المخزن. المبالغ المدفوعة بالبطاقة تصل إلى بطاقتك خلال 5 إلى 7 أيام عمل. طلبات الدفع عند الاستلام تُرد بتحويل بنكي أو كرصيد في المتجر حسب اختيارك.\n\n## منتجات لا يمكن إرجاعها\nلا يمكن إرجاع السماعات الداخلية المفتوحة والمنتجات المخصصة لأسباب صحية ولأنها مصنوعة حسب الطلب. بطاقات الهدايا غير قابلة للاسترداد.\n\n## الاستبدال\nاستبدال المقاس مجاني خلال 30 يومًا. لاستبدال المنتج بمنتج آخر، أرجع المنتج واطلب الجديد في طلب منفصل لتحصل عليه أسرع."
+   }
+  },
+  {
+   "slug": "orders",
+   "topic": "orders",
+   "title": {
+    "en": "Orders & tracking",
+    "ar": "الطلبات والتتبع"
+   },
+   "body": {
+    "en": "## Tracking your order\nYou'll get a tracking link by email as soon as your order ships. You can also see the status on your order page: Confirmed, Packed, Shipped, Out for delivery and Delivered.\n\n## Changing or cancelling an order\nYou can change or cancel an order within 1 hour of placing it from your order page. After that the order is already being packed; you can refuse it at the door or return it free within 30 days.\n\n## Missing or damaged items\nIf an item is missing or arrives damaged, contact support within 48 hours of delivery with a photo, and we'll send a replacement or a refund.\n\n## Gift orders\nYou can add a gift message at checkout. Gift orders ship without prices on the packing slip.",
+    "ar": "## تتبع الطلب\nسيصلك رابط التتبع على بريدك بمجرد شحن الطلب. يمكنك أيضًا متابعة الحالة من صفحة الطلب: تم التأكيد، تم التغليف، تم الشحن، خرج للتوصيل، تم التسليم.\n\n## تعديل الطلب أو إلغاؤه\nيمكنك تعديل الطلب أو إلغاؤه خلال ساعة واحدة من إنشائه من صفحة الطلب. بعد ذلك يكون الطلب قيد التغليف، ويمكنك رفضه عند الباب أو إرجاعه مجانًا خلال 30 يومًا.\n\n## منتجات ناقصة أو تالفة\nإذا كان هناك منتج ناقص أو وصل تالفًا، تواصل مع الدعم خلال 48 ساعة من الاستلام مع صورة، وسنرسل بديلًا أو نرد المبلغ.\n\n## طلبات الهدايا\nيمكنك إضافة رسالة إهداء عند إتمام الطلب. طلبات الهدايا تُشحن بدون أسعار على فاتورة التغليف."
+   }
+  },
+  {
+   "slug": "payment",
+   "topic": "payment",
+   "title": {
+    "en": "Payment options",
+    "ar": "طرق الدفع"
+   },
+   "body": {
+    "en": "## Accepted payment methods\nWe accept Visa, Mastercard, Apple Pay and cash on delivery.\n\n## Interest-free instalments\nOrders over $100 can be split into 4 interest-free payments. The first payment is taken at checkout and the rest every 2 weeks. There are no fees if you pay on time.\n\n## Cash on delivery\nCash on delivery is available for orders up to $500 within Egypt. Please have the exact amount ready, as couriers may not carry change.\n\n## Security\nCard details are processed by our payment provider and never stored on our servers. All payments use 3-D Secure verification.",
+    "ar": "## طرق الدفع المتاحة\nنقبل فيزا وماستركارد وApple Pay والدفع عند الاستلام.\n\n## التقسيط بدون فوائد\nالطلبات التي تتجاوز 100 دولار يمكن تقسيطها على 4 دفعات بدون فوائد. تُدفع الدفعة الأولى عند الطلب والباقي كل أسبوعين، بدون أي رسوم عند السداد في الموعد.\n\n## الدفع عند الاستلام\nالدفع عند الاستلام متاح للطلبات حتى 500 دولار داخل مصر. يُفضّل تجهيز المبلغ بالضبط لأن المندوب قد لا يحمل فكة.\n\n## الأمان\nتتم معالجة بيانات البطاقة عن طريق مزوّد الدفع ولا تُحفظ على خوادمنا. كل المدفوعات تستخدم التحقق 3-D Secure."
+   }
+  },
+  {
+   "slug": "size-guide",
+   "topic": "sizing",
+   "title": {
+    "en": "Size guide",
+    "ar": "دليل المقاسات"
+   },
+   "body": {
+    "en": "## Apparel fit\nOur apparel runs true to size. If you're between sizes, size up for a relaxed fit. Slim fit items, such as the Slim Fit Jeans and the Navy Tailored Suit, are cut closer to the body.\n\n## Apparel sizes (chest)\n| Size | Chest (cm) |\n| --- | --- |\n| S | 88-96 |\n| M | 96-104 |\n| L | 104-112 |\n| XL | 112-120 |\n\n## Footwear sizes\nFootwear comes in EU sizes 36-46. Measure your foot from heel to longest toe in the evening, when feet are largest.\n| EU | Foot length (cm) |\n| --- | --- |\n| 38 | 24.0 |\n| 40 | 25.3 |\n| 42 | 26.7 |\n| 44 | 28.0 |\n| 46 | 29.3 |\n\n## Running shoes\nFor running shoes, leave about a thumb's width (1 cm) in front of your longest toe, because feet swell on long runs.\n\n## Free size exchanges\nSize exchanges are free within 30 days of delivery.",
+    "ar": "## مقاسات الملابس\nملابسنا مطابقة للمقاس المعتاد. إذا كنت بين مقاسين فاختر الأكبر لراحة أكثر. القطع الضيقة مثل الجينز السليم فيت والبدلة الكحلي مفصّلة أقرب إلى الجسم.\n\n## جدول مقاسات الملابس (محيط الصدر)\n| المقاس | محيط الصدر (سم) |\n| --- | --- |\n| S | 88-96 |\n| M | 96-104 |\n| L | 104-112 |\n| XL | 112-120 |\n\n## مقاسات الأحذية\nالأحذية بالمقاسات الأوروبية من 36 إلى 46. قِس قدمك من الكعب إلى أطول إصبع في المساء، لأن القدم تكون في أكبر حجم لها.\n| المقاس الأوروبي | طول القدم (سم) |\n| --- | --- |\n| 38 | 24.0 |\n| 40 | 25.3 |\n| 42 | 26.7 |\n| 44 | 28.0 |\n| 46 | 29.3 |\n\n## أحذية الجري\nفي أحذية الجري اترك مسافة عرض إصبع الإبهام (حوالي 1 سم) أمام أطول إصبع، لأن القدم تنتفخ في المسافات الطويلة.\n\n## استبدال المقاس مجانًا\nاستبدال المقاس مجاني خلال 30 يومًا من الاستلام."
+   }
+  },
+  {
+   "slug": "product-care",
+   "topic": "care",
+   "title": {
+    "en": "Product care",
+    "ar": "العناية بالمنتجات"
+   },
+   "body": {
+    "en": "## Leather (jackets, boots, bags, wallets)\nWipe leather with a dry soft cloth and condition it every 3 months with a leather balm. Keep it away from direct heat. If it gets wet, let it dry naturally at room temperature and never use a hair dryer.\n\n## Wool and knitwear\nHand wash wool sweaters in cold water with wool detergent, or use the wool cycle. Don't wring them; roll them in a towel and dry them flat so they keep their shape.\n\n## Denim\nWash denim inside out in cold water and as rarely as possible, to keep the colour. Hang it to dry.\n\n## Sneakers and running shoes\nRemove the insoles and laces, clean the upper with a soft brush and mild soap, and air dry away from the sun. Don't put running shoes in the washing machine, as it breaks down the cushioning. Running shoes usually need replacing every 600-800 km.\n\n## Electronics\nCharge headphones, earbuds and watches with the included cable. To keep the battery healthy, avoid leaving devices at 0% for long periods. Earbud tips can be cleaned with a dry cloth; don't use water.\n\n## Ceramic mugs and bottles\nThe ceramic mug is dishwasher and microwave safe. The insulated steel bottle should be washed by hand; a dishwasher can damage its vacuum seal.",
+    "ar": "## الجلد (الجاكيتات والأحذية والحقائب والمحافظ)\nامسح الجلد بقطعة قماش ناعمة وجافة، واستخدم مرطب جلد كل 3 أشهر. أبعده عن الحرارة المباشرة. إذا تبلل اتركه يجف طبيعيًا في درجة حرارة الغرفة، ولا تستخدم مجفف الشعر أبدًا.\n\n## الصوف والتريكو\nاغسل البلوفرات الصوف يدويًا بماء بارد ومنظف خاص بالصوف، أو استخدم برنامج الصوف في الغسالة. لا تعصرها؛ لفّها في فوطة وجففها مفرودة لتحافظ على شكلها.\n\n## الجينز\nاغسل الجينز مقلوبًا بماء بارد وبأقل عدد ممكن من المرات للحفاظ على اللون، وانشره ليجف.\n\n## الكوتشيات وأحذية الجري\nانزع الفرش الداخلي والأربطة، ونظّف الوجه بفرشاة ناعمة وصابون خفيف، واتركه يجف في الهواء بعيدًا عن الشمس. لا تضع أحذية الجري في الغسالة لأنها تُتلف طبقة التوسيد. أحذية الجري تحتاج عادة للتغيير كل 600 إلى 800 كيلومتر.\n\n## الإلكترونيات\nاشحن السماعات والساعات بالكابل المرفق. للحفاظ على البطارية تجنّب ترك الجهاز على 0% لفترات طويلة. نظّف أطراف السماعات الداخلية بقطعة قماش جافة ولا تستخدم الماء.\n\n## المجات والزجاجات\nالمج السيراميك آمن في غسالة الأطباق والميكروويف. أما الزجاجة الحافظة للحرارة فتُغسل يدويًا، لأن غسالة الأطباق قد تُتلف العزل."
+   }
+  },
+  {
+   "slug": "warranty",
+   "topic": "warranty",
+   "title": {
+    "en": "Warranty & repairs",
+    "ar": "الضمان والإصلاح"
+   },
+   "body": {
+    "en": "## What's covered\nElectronics carry a 2-year manufacturer warranty. Watches, bags and footwear have a 1-year warranty against manufacturing defects, such as broken stitching, a faulty clasp or a sole coming off.\n\n## What's not covered\nNormal wear, accidental damage (drops, water damage beyond the stated rating, cracked screens) and repairs made by third parties are not covered.\n\n## Making a warranty claim\nContact support with your order number, a short description and a photo or video of the fault. If the claim is approved we send a free pickup, then repair or replace the item. If a replacement is out of stock we refund the full price.\n\n## Batteries\nBatteries in headphones, earbuds and smartwatches are covered for 2 years if their capacity drops below 70% under normal use.",
+    "ar": "## ما يشمله الضمان\nالإلكترونيات عليها ضمان من الشركة المصنعة لمدة سنتين. الساعات والحقائب والأحذية عليها ضمان لمدة سنة ضد عيوب التصنيع، مثل تفكك الخياطة أو تعطل القفل أو انفصال النعل.\n\n## ما لا يشمله الضمان\nلا يشمل الضمان الاستهلاك العادي، ولا الأضرار العرضية (السقوط، أو تلف المياه بما يتجاوز درجة المقاومة المذكورة، أو كسر الشاشة)، ولا الإصلاحات التي يجريها طرف آخر.\n\n## تقديم طلب ضمان\nتواصل مع الدعم برقم الطلب ووصف قصير وصورة أو فيديو للعطل. إذا قُبل الطلب نرسل مندوبًا لاستلام المنتج مجانًا، ثم نصلحه أو نستبدله. إذا لم يتوفر بديل نرد السعر كاملًا.\n\n## البطاريات\nبطاريات السماعات والساعات الذكية مضمونة لمدة سنتين إذا انخفضت سعتها عن 70% مع الاستخدام العادي."
+   }
+  },
+  {
+   "slug": "buying-guides",
+   "topic": "guides",
+   "title": {
+    "en": "Buying guides",
+    "ar": "أدلة الشراء"
+   },
+   "body": {
+    "en": "## Headphones or earbuds?\nOver-ear headphones, like our Wireless Headphones, give the most comfort and the strongest noise cancellation on long flights. Noise-cancelling earbuds are smaller and better for commuting. Sweat-resistant earbuds are the best choice for the gym and running.\n\n## Road or trail running shoes?\nRoad running shoes have maximum cushioning for long runs on asphalt. Trail running shoes have a grippy outsole for dirt, rocks and hiking paths. If you run mostly in the city, choose road shoes.\n\n## Fitness watch or smartwatch?\nA fitness watch tracks activity, heart rate and notifications at a lower price. A smartwatch with built-in GPS tracks your route without your phone and is better for runners who want maps and pace.\n\n## Choosing a laptop bag\nCheck the laptop size first. The Leather Laptop Sleeve fits 13 and 15-inch laptops; the Leather Daypack fits a 15-inch laptop and is better if you also carry other things.\n\n## Gift ideas by budget\nUnder $30: a scented candle, a ceramic mug or an insulated bottle. $30-$100: a leather wallet, a rose gold bracelet, an instant camera or true wireless earbuds. Over $100: a smartwatch, wireless headphones or a leather handbag. All orders can include a gift message.",
+    "ar": "## سماعة رأس أم سماعات داخلية؟\nسماعات الرأس الكبيرة مثل سماعاتنا اللاسلكية هي الأكثر راحة والأقوى في عزل الضوضاء في الرحلات الطويلة. السماعات الداخلية العازلة للضوضاء أصغر وأنسب للتنقل اليومي. السماعات الداخلية المقاومة للعرق هي الأفضل للجيم والجري.\n\n## حذاء جري للطرق أم للمسارات الوعرة؟\nأحذية الجري على الطرق فيها أقصى توسيد للمسافات الطويلة على الأسفلت. أحذية الجري في المسارات الوعرة نعلها يثبت على التراب والصخور ومسارات الهايكنج. إذا كنت تجري غالبًا في المدينة فاختر حذاء الطرق.\n\n## ساعة لياقة أم ساعة ذكية؟\nساعة اللياقة تتابع النشاط ونبض القلب والإشعارات بسعر أقل. الساعة الذكية المزودة بـ GPS تسجّل مسارك بدون الهاتف، وهي أفضل للعدّائين الذين يريدون الخرائط والسرعة.\n\n## اختيار حقيبة اللابتوب\nتأكد من مقاس اللابتوب أولًا. جراب اللابتوب الجلد يناسب مقاسي 13 و15 بوصة، وحقيبة الظهر الجلد تناسب لابتوب 15 بوصة وهي أفضل إذا كنت تحمل أشياء أخرى.\n\n## أفكار هدايا حسب الميزانية\nأقل من 30 دولارًا: شمعة معطرة أو مج سيراميك أو زجاجة حافظة للحرارة. من 30 إلى 100 دولار: محفظة جلد أو أسورة روز جولد أو كاميرا فورية أو سماعات لاسلكية. أكثر من 100 دولار: ساعة ذكية أو سماعات رأس لاسلكية أو حقيبة يد جلد. يمكن إضافة رسالة إهداء لأي طلب."
+   }
+  },
+  {
+   "slug": "contact",
+   "topic": "contact",
+   "title": {
+    "en": "Contact & support",
+    "ar": "التواصل والدعم"
+   },
+   "body": {
+    "en": "## Support hours\nSupport is available 9 am-9 pm (Cairo time), 7 days a week.\n\n## How to reach us\nEmail support@shopmate.example or use the Contact page. We reply to emails within 24 hours, usually much sooner.\n\n## What to include\nTo help us answer quickly, include your order number and, for a damaged or faulty item, a photo.",
+    "ar": "## مواعيد الدعم\nالدعم متاح من 9 صباحًا إلى 9 مساءً (بتوقيت القاهرة) طوال أيام الأسبوع.\n\n## طرق التواصل\nراسلنا على support@shopmate.example أو استخدم صفحة التواصل. نرد على البريد خلال 24 ساعة، وغالبًا أسرع بكثير.\n\n## ما الذي ترسله معك\nلنرد عليك بسرعة، أرسل رقم الطلب، وصورة إذا كان المنتج تالفًا أو معطلًا."
+   }
+  }
+ ]
+}

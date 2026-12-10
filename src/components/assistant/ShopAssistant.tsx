@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, Loader2, RotateCcw, SendHorizonal, ShoppingCart, Sparkles, X } from "lucide-react";
+import { BookOpen, Check, Loader2, RotateCcw, SendHorizonal, ShoppingCart, Sparkles, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import products from "@/data/products.json";
 import type { Product } from "@/types/product";
@@ -151,6 +151,22 @@ function Bubble({ message, animate, onDone }: { message: AssistantMessage; anima
             ))}
           </div>
         )}
+        {done && (message.sources?.length ?? 0) > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 px-1 animate-in fade-in duration-300">
+            <span className="text-[11px] font-medium text-zinc-400">{t("sources")}</span>
+            {message.sources!.map((s) => (
+              <Link
+                key={s.slug}
+                href={`/help#${s.slug}`}
+                onClick={() => useAssistantStore.getState().setOpen(false)}
+                className="inline-flex items-center gap-1 rounded-full border border-zinc-200 px-2 py-0.5 text-[11px] font-medium text-zinc-600 transition hover:border-blue-500 hover:text-blue-600 dark:border-zinc-700 dark:text-zinc-300 dark:hover:text-blue-400"
+              >
+                <BookOpen className="h-3 w-3" />
+                {s.title}
+              </Link>
+            ))}
+          </div>
+        )}
         {done && message.mode === "offline" && message.reason && (
           <p className="px-1 text-[11px] text-zinc-400">{t(`offline.${message.reason}`)}</p>
         )}
@@ -194,6 +210,7 @@ export default function ShopAssistant() {
           role: "assistant",
           content: data.reply || t("error"),
           productIds: data.productIds,
+          sources: Array.isArray(data.sources) ? data.sources : undefined,
           mode: data.mode,
           reason: data.reason,
         };

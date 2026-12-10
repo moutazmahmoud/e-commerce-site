@@ -24,8 +24,9 @@ export default function Footer() {
   ];
 
   const customerService = [
-    { href: "#", label: t("links.shipping") },
-    { href: "#", label: t("links.returns") },
+    { href: "/help", label: tNav("help") },
+    { href: "/help#shipping", label: t("links.shipping") },
+    { href: "/help#returns", label: t("links.returns") },
     { href: "#", label: t("links.privacy") },
     { href: "#", label: t("links.terms") },
   ];
@@ -86,12 +87,12 @@ export default function Footer() {
             <ul className="space-y-4">
               {customerService.map((link) => (
                 <li key={link.label}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-sm font-bold text-zinc-500 transition-colors hover:text-blue-600 dark:text-zinc-400 dark:hover:text-blue-400"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

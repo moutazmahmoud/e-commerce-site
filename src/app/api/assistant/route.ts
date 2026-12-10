@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { getProduct, type Locale } from "@/lib/assistant/catalog";
 import { askModel, providerConfig, ProviderError, type ChatMessage, type Trace } from "@/lib/assistant/llm";
 import { offlineAnswer } from "@/lib/assistant/offline";
+import { sectionText, slugForTopic, sourceInfo, type Source } from "@/lib/assistant/knowledge";
+import { searchHelpCenter } from "@/lib/assistant/rag";
 
 export const runtime = "nodejs";
 
@@ -80,11 +82,32 @@ function needOf(question: string) {
   return (need || question).slice(0, 60);
 }
 
-function offlineReply(question: string, locale: Locale) {
-  const { reply, productIds, kind, ...extra } = offlineAnswer(question, locale);
+const toSources = (slugs: (string | null)[], locale: Locale) =>
+  slugs.map((slug) => (slug ? sourceInfo(slug, locale) : null)).filter((s): s is Source => s !== null);
+
+/**
+ * Without the language model: a confident help-center match is answered with
+ * that section (retrieval only, no generation); otherwise keyword search.
+ */
+async function offlineReply(question: string, locale: Locale) {
+  const keyword = offlineAnswer(question, locale);
+  const [best] = await searchHelpCenter(question, 1);
+  // Buying guides only answer when the catalog has nothing: "gift for a
+  // runner" should show products, not the gift-guide paragraph.
+  const preferProducts = best?.topic === "guides" && keyword.kind === "products";
+  const section = best && best.score >= 0.45 && !preferProducts ? sectionText(best.id, locale) : null;
+  if (best && section) {
+    return {
+      reply: `**${section.heading}**\n${section.text}`,
+      productIds: [],
+      sources: toSources([best.source], locale),
+      insight: { kind: "policy", topic: best.topic } satisfies Insight,
+    };
+  }
+  const { reply, productIds, kind, ...extra } = keyword;
   const topic = "topic" in extra ? extra.topic : undefined;
   const insight: Insight = { kind, topic, need: kind === "gap" ? needOf(question) : undefined };
-  return { reply, productIds, insight };
+  return { reply, productIds, sources: toSources([topic ? slugForTopic(topic) : null], locale), insight };
 }
 
 export async function POST(req: Request) {
@@ -103,25 +126,26 @@ export async function POST(req: Request) {
   const offline = () => offlineReply(question, locale);
 
   if (!providerConfig()) {
-    return NextResponse.json({ ...offline(), mode: "offline", reason: "no-key" });
+    return NextResponse.json({ ...(await offline()), mode: "offline", reason: "no-key" });
   }
 
   const visitor = (req.headers.get("x-forwarded-for") ?? "local").split(",")[0].trim();
   const remaining = takeQuota(visitor);
   if (remaining < 0) {
-    return NextResponse.json({ ...offline(), mode: "offline", reason: "limit" });
+    return NextResponse.json({ ...(await offline()), mode: "offline", reason: "limit" });
   }
 
   try {
     const { text, trace } = await askModel(history, locale, context);
     if (!text) throw new ProviderError(502, "Empty reply");
     const answer = extractProducts(text);
-    return NextResponse.json({ ...answer, insight: aiInsight(trace, answer.productIds), mode: "ai", remaining });
+    const sources = toSources(trace.sources.slice(0, 3), locale);
+    return NextResponse.json({ ...answer, sources, insight: aiInsight(trace, answer.productIds), mode: "ai", remaining });
   } catch (err) {
     const status = err instanceof ProviderError ? err.status : 500;
     console.error("[assistant] provider error", status, err instanceof Error ? err.message : err);
     return NextResponse.json({
-      ...offline(),
+      ...(await offline()),
       mode: "offline",
       reason: status === 429 ? "limit" : "error",
     });

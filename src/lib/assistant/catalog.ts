@@ -96,7 +96,13 @@ const CHEAP = /\b(cheap|budget|affordable|inexpensive)\b|رخيص|ارخص|اق�
  * category and description. Weak matches are dropped instead of padding the
  * list, so the model never sees unrelated filler.
  */
-export function rankProducts({ query = "", category, max_price, min_price, limit = 6 }: SearchArgs) {
+/** A product with no keyword match is only kept when it is this close in meaning. */
+const SEMANTIC_ONLY = 0.5;
+
+export function rankProducts(
+  { query = "", category, max_price, min_price, limit = 6 }: SearchArgs,
+  semantic?: Map<string, number> | null,
+) {
   const want = terms(query);
   const cat = CATEGORIES.find((c) => c === category?.toLowerCase());
   const scored = CATALOG.filter(
@@ -127,6 +133,27 @@ export function rankProducts({ query = "", category, max_price, min_price, limit
 
   const max = Math.min(Math.max(limit, 1), 8);
   const top = Math.max(0, ...scored.map((s) => s.score));
+
+  // Hybrid ranking: keyword matches stay in, and products that mean the same
+  // thing without sharing a word ("quiet for a plane trip" → noise-cancelling
+  // headphones) join when they are close in meaning. Scores become 0-1.
+  if (semantic && want.length) {
+    const floor = Math.max(2, top * 0.4);
+    const hybrid = scored
+      .map(({ p, score }) => {
+        const sim = semantic.get(p.id) ?? 0;
+        const keyword = top > 0 ? Math.max(score, 0) / top : 0;
+        const keep = score >= floor || sim >= SEMANTIC_ONLY;
+        return { p, score: keep ? 0.7 * sim + 0.3 * keyword - (p.inStock ? 0 : 0.1) : -1 };
+      })
+      .filter((s) => s.score > 0);
+    const best = Math.max(0, ...hybrid.map((s) => s.score));
+    return hybrid
+      .filter((s) => s.score >= best * 0.5)
+      .sort((a, b) => b.score - a.score || Number(b.p.inStock) - Number(a.p.inStock) || (cheapFirst ? a.p.price - b.p.price : 0))
+      .slice(0, max)
+      .map((s) => ({ p: s.p, score: Math.round(s.score * 100) / 100 }));
+  }
 
   // Nothing to match on (e.g. "show me something under $30"): list by filters.
   if (!want.length || top <= 0) {

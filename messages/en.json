@@ -59,7 +59,8 @@
     "about": "About",
     "contact": "Contact",
     "wishlist": "Wishlist",
-    "dashboard": "Dashboard"
+    "dashboard": "Dashboard",
+    "help": "Help"
   },
   "Checkout": {
     "title": "Checkout",
@@ -191,12 +192,13 @@
     "error": "Sorry, something went wrong. Please try again.",
     "disclaimer": "Demo store · AI answers can be wrong",
     "offline": {
-      "no-key": "Quick search mode: keyword matches without the AI model.",
-      "limit": "Today's AI limit is reached, so this is a quick keyword search.",
-      "error": "The AI service didn't respond, so this is a quick keyword search."
+      "no-key": "Quick mode: answers from the help center and catalog search, without the AI model.",
+      "limit": "Today's AI limit is reached, so this answer comes from the help center and catalog search.",
+      "error": "The AI service didn't respond, so this answer comes from the help center and catalog search."
     },
     "askAbout": "Ask ShopMate about this",
-    "askAboutPrompt": "Is the {name} a good choice, and what would go well with it?"
+    "askAboutPrompt": "Is the {name} a good choice, and what would go well with it?",
+    "sources": "Sources:"
   },
   "Hero": {
     "badge": "New · AI shopping assistant",
@@ -260,6 +262,8 @@
         "sizing": "Sizing",
         "orders": "Order status",
         "contact": "Contact",
+        "care": "Product care",
+        "guides": "Buying guides",
         "other": "Store info"
       },
       "gap": "No matching product",
@@ -291,5 +295,11 @@
       "chat": "Chat",
       "policy": "Policy"
     }
+  },
+  "Help": {
+    "title": "Help center",
+    "subtitle": "Shipping, returns, sizes, care and buying guides. Our AI assistant answers from these articles and links back to them.",
+    "ask": "Ask the assistant",
+    "onThisPage": "Articles"
   }
 }

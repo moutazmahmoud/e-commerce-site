@@ -1,13 +1,5 @@
-import {
-  CATEGORIES,
-  INFO_TOPICS,
-  forModel,
-  getStoreInfo,
-  rankProducts,
-  type InfoTopic,
-  type Locale,
-  type SearchArgs,
-} from "./catalog";
+import { CATEGORIES, forModel, rankProducts, type Locale, type SearchArgs } from "./catalog";
+import { productSimilarity, searchHelpCenter } from "./rag";
 
 /**
  * Any OpenAI-compatible chat API works. Groq and Gemini both have free tiers
@@ -76,12 +68,13 @@ const TOOLS = [
   {
     type: "function",
     function: {
-      name: "get_store_info",
-      description: "Get the store's official policy text for a topic.",
+      name: "search_help_center",
+      description:
+        "Search the store's help center (shipping, delivery countries, returns, refunds, warranty, payment and instalments, size charts, order tracking, product care and buying guides). Returns the most relevant article sections with their source; an empty list means the help center doesn't cover it. Write the query as a short English question.",
       parameters: {
         type: "object",
-        properties: { topic: { type: "string", enum: INFO_TOPICS } },
-        required: ["topic"],
+        properties: { query: { type: "string", description: "Short English question, e.g. 'return opened earbuds'" } },
+        required: ["query"],
       },
     },
   },
@@ -92,7 +85,8 @@ function systemPrompt(locale: Locale, context?: string) {
     "You are ShopMate, the shopping assistant of the ShopMate online store (a demo store; prices in USD).",
     `Reply in ${locale === "ar" ? "Arabic (Modern Standard, friendly)" : "English"} unless the shopper clearly writes in another language.`,
     "Rules:",
-    "- Only recommend products returned by search_products, and only quote policies returned by get_store_info. Never invent products, prices, stock, discounts or policies.",
+    "- Only recommend products returned by search_products. For any question about policies, delivery, sizes, care or choosing between products, call search_help_center and answer only from the sections it returns. Never invent products, prices, stock, discounts or policies.",
+    "- If the help center returns nothing relevant, say you don't have that information and point to the Contact page.",
     "- When you recommend a product, write its name followed by its id tag in double brackets, e.g. Pro Running Shoes [[p8]]. The site shows a card with an Add to cart button for every tag.",
     "- Think about what the shopper really needs (who it is for, the occasion, the budget) before searching.",
     "- For vague or gift requests, search 2 or 3 times with different angles (e.g. for a gift for a wife: 'jewelry gift', 'handbag', 'watch gift') and compare all results before answering.",
@@ -110,10 +104,10 @@ function systemPrompt(locale: Locale, context?: string) {
     .join("\n");
 }
 
-/** What the model looked up while answering; the store dashboard reads it. */
-export type Trace = { searches: { query: string; count: number }[]; topics: string[] };
+/** What the model looked up while answering; the store dashboard and the source links read it. */
+export type Trace = { searches: { query: string; count: number }[]; topics: string[]; sources: string[] };
 
-function runTool(call: ToolCall, locale: Locale, trace: Trace) {
+async function runTool(call: ToolCall, locale: Locale, trace: Trace) {
   let args: Record<string, unknown> = {};
   try {
     args = JSON.parse(call.function.arguments || "{}");
@@ -121,14 +115,21 @@ function runTool(call: ToolCall, locale: Locale, trace: Trace) {
     return { error: "Invalid arguments" };
   }
   if (call.function.name === "search_products") {
-    const results = rankProducts(args as SearchArgs).map(({ p, score }) => ({ ...forModel(p, locale), relevance: score }));
+    const search = args as SearchArgs;
+    const semantic = search.query ? await productSimilarity(search.query) : null;
+    const results = rankProducts(search, semantic).map(({ p, score }) => ({ ...forModel(p, locale), relevance: score }));
     trace.searches.push({ query: String(args.query ?? "").slice(0, 60), count: results.length });
     return results.length ? { results } : { results: [], note: "No products match these filters." };
   }
-  if (call.function.name === "get_store_info") {
-    const text = getStoreInfo(args.topic as InfoTopic, locale);
-    if (text) trace.topics.push(String(args.topic));
-    return text ? { topic: args.topic, policy: text } : { error: "Unknown topic" };
+  if (call.function.name === "search_help_center") {
+    const results = await searchHelpCenter(String(args.query ?? ""));
+    if (results.length) {
+      trace.topics.push(results[0].topic);
+      for (const r of results) if (!trace.sources.includes(r.source)) trace.sources.push(r.source);
+    }
+    return results.length
+      ? { results: results.map(({ source, section, text, score }) => ({ source, section, text, score })) }
+      : { results: [], note: "The help center has nothing on this." };
   }
   return { error: "Unknown tool" };
 }
@@ -168,7 +169,7 @@ async function converse(
   context?: string,
 ) {
   const messages: ApiMessage[] = [{ role: "system", content: systemPrompt(locale, context) }, ...history];
-  const trace: Trace = { searches: [], topics: [] };
+  const trace: Trace = { searches: [], topics: [], sources: [] };
 
   for (let round = 0; round < 4; round++) {
     const res = await fetch(`${cfg.baseUrl}/chat/completions`, {
@@ -198,7 +199,7 @@ async function converse(
       messages.push({ role: "assistant", content: msg.content ?? null, tool_calls: msg.tool_calls });
       for (const call of msg.tool_calls as ToolCall[]) {
         console.info("[assistant]", model, "tool", call.function.name, call.function.arguments);
-        messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(runTool(call, locale, trace)) });
+        messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(await runTool(call, locale, trace)) });
       }
       continue;
     }
