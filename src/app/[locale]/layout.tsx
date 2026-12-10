@@ -8,6 +8,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ShopAssistant from "@/components/assistant/ShopAssistant";
+import Script from "next/script";
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -77,6 +78,20 @@ export default async function RootLayout({
     <html lang={locale} dir={dir}>
       <head>
         <link rel="preconnect" href="https://images.unsplash.com" />
+        <Script
+            id="travelpayouts-script"
+            strategy="afterInteractive" // أو lazyOnload لو مش مستعجل عليه
+            dangerouslySetInnerHTML={{
+              __html: `
+                (function () {
+                    var script = document.createElement("script");
+                    script.async = 1;
+                    script.src = 'https://tpembars.com/NTE1MDcw.js?t=515070';
+                    document.head.appendChild(script);
+                })();
+              `,
+            }}
+          />
       </head>
       <body
         className={`${outfit.variable} ${inter.variable} font-sans antialiased bg-background text-foreground`}
