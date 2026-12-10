@@ -58,7 +58,8 @@
     "logout": "Logout",
     "about": "About",
     "contact": "Contact",
-    "wishlist": "Wishlist"
+    "wishlist": "Wishlist",
+    "dashboard": "Dashboard"
   },
   "Checkout": {
     "title": "Checkout",
@@ -208,5 +209,87 @@
     "browse": "Browse categories",
     "chatQ": "Gift for a runner under $150?",
     "chatA": "Trail Running Sneakers fit: grippy, light, and $119."
+  },
+  "Dashboard": {
+    "eyebrow": "Owner view",
+    "title": "Store dashboard",
+    "subtitle": "What shoppers ask the AI assistant, what it recommends, and what they wanted but couldn't find.",
+    "range": "Date range",
+    "days": "{count} days",
+    "reset": "Clear my activity",
+    "you": "You",
+    "vsPrevious": "vs previous period",
+    "note": {
+      "title": "Sample data + your activity.",
+      "text": "The numbers are generated sample traffic. Anything you ask the assistant in this browser shows up here, tagged You.",
+      "button": "Ask the assistant"
+    },
+    "kpi": {
+      "conversations": "Conversations",
+      "aiRate": "Answered by AI",
+      "aiRateHint": "the rest used quick search",
+      "cartRate": "Chat → cart",
+      "cartRateHint": "of chats with product picks",
+      "revenue": "Sales from chat"
+    },
+    "chart": {
+      "title": "Conversations per day",
+      "subtitle": "Every question a shopper sent to the assistant.",
+      "sample": "Sample",
+      "you": "You",
+      "tooltip": "{count, plural, one {# conversation} other {# conversations}}",
+      "tooltipYou": "{count} from you"
+    },
+    "intents": {
+      "title": "What shoppers ask for",
+      "subtitle": "Grouped by the product category or policy in the answer."
+    },
+    "intent": {
+      "cat": {
+        "apparel": "Apparel",
+        "electronics": "Electronics",
+        "footwear": "Footwear",
+        "accessories": "Accessories",
+        "other": "Other products"
+      },
+      "topic": {
+        "shipping": "Shipping",
+        "returns": "Returns",
+        "warranty": "Warranty",
+        "payment": "Payment",
+        "sizing": "Sizing",
+        "orders": "Order status",
+        "contact": "Contact",
+        "other": "Store info"
+      },
+      "gap": "No matching product",
+      "chat": "Greetings"
+    },
+    "gaps": {
+      "title": "Demand gaps",
+      "subtitle": "Things shoppers asked for that the catalog doesn't have. Worth stocking?",
+      "asked": "{count, plural, one {# ask} other {# asks}}",
+      "empty": "Every request found a product in this period."
+    },
+    "products": {
+      "title": "Most recommended",
+      "subtitle": "How often the assistant suggested each product, and how often it went to the cart.",
+      "product": "Product",
+      "recommended": "Suggested",
+      "added": "Added"
+    },
+    "recent": {
+      "title": "Latest questions",
+      "subtitle": "Newest first.",
+      "ai": "Answered by the AI model",
+      "quick": "Answered by quick search",
+      "addedToCart": "Added to cart"
+    },
+    "kind": {
+      "products": "{count, plural, one {# product} other {# products}}",
+      "gap": "No match",
+      "chat": "Chat",
+      "policy": "Policy"
+    }
   }
 }

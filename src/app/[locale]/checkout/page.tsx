@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from "react";
 import { useTranslations } from "next-intl";
 import { useCartStore } from "@/store/cartStore";
+import { useAnalyticsStore } from "@/store/analyticsStore";
 import ShippingForm from "./components/ShippingForm";
 import ReviewOrder from "./components/ReviewOrder";
 import CheckoutSuccess from "./components/CheckoutSuccess";
@@ -12,7 +13,8 @@ import { Link } from "@/i18n/navigation";
 export default function CheckoutPage() {
   const t = useTranslations("Checkout");
   const tCart = useTranslations("Cart");
-  const { totalItems, clearCart } = useCartStore();
+  const { items, totalItems, clearCart } = useCartStore();
+  const logOrder = useAnalyticsStore((s) => s.logOrder);
 
   const [mounted, setMounted] = useState(false);
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -48,6 +50,7 @@ export default function CheckoutPage() {
 
   const handleConfirmOrder = () => {
     // In a real app, this is where you would process payment and send order to backend
+    logOrder(items.map((i) => ({ productId: i.id, price: i.price, quantity: i.quantity })));
     clearCart();
     setStep(3);
   };

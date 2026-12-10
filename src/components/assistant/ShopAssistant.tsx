@@ -9,6 +9,7 @@ import products from "@/data/products.json";
 import type { Product } from "@/types/product";
 import { useCartStore } from "@/store/cartStore";
 import { useAssistantStore, type AssistantMessage } from "@/store/assistantStore";
+import { useAnalyticsStore } from "@/store/analyticsStore";
 
 const catalog = products as Product[];
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -74,6 +75,7 @@ function ProductChip({ product }: { product: Product }) {
   const locale = useLocale();
   const t = useTranslations("Assistant");
   const addItem = useCartStore((s) => s.addItem);
+  const logCartAdd = useAnalyticsStore((s) => s.logCartAdd);
   const [added, setAdded] = useState(false);
   const name = locale === "ar" ? product.name_ar : product.name_en;
 
@@ -99,6 +101,7 @@ function ProductChip({ product }: { product: Product }) {
         disabled={!product.inStock || added}
         onClick={() => {
           addItem(product);
+          logCartAdd(product.id);
           setAdded(true);
           setTimeout(() => setAdded(false), 1800);
         }}
@@ -160,6 +163,7 @@ export default function ShopAssistant() {
   const t = useTranslations("Assistant");
   const locale = useLocale();
   const { open, setOpen, messages, push, reset, takePending, pending, context } = useAssistantStore();
+  const logChat = useAnalyticsStore((s) => s.logChat);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [animating, setAnimating] = useState<string | null>(null);
@@ -195,13 +199,26 @@ export default function ShopAssistant() {
         };
         setAnimating(reply.id);
         push(reply);
+        if (data.insight) {
+          logChat({
+            id: reply.id,
+            at: Date.now(),
+            question,
+            locale: locale === "ar" ? "ar" : "en",
+            mode: data.mode === "ai" ? "ai" : "offline",
+            kind: data.insight.kind,
+            topic: data.insight.topic,
+            need: data.insight.need,
+            productIds: data.productIds ?? [],
+          });
+        }
       } catch {
         push({ id: uid(), role: "assistant", content: t("error") });
       } finally {
         setLoading(false);
       }
     },
-    [loading, locale, push, t],
+    [loading, locale, push, t, logChat],
   );
 
   // Questions queued from the hero or a product page.

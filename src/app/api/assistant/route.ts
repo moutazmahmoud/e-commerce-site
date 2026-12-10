@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getProduct, type Locale } from "@/lib/assistant/catalog";
-import { askModel, providerConfig, ProviderError, type ChatMessage } from "@/lib/assistant/llm";
+import { askModel, providerConfig, ProviderError, type ChatMessage, type Trace } from "@/lib/assistant/llm";
 import { offlineAnswer } from "@/lib/assistant/offline";
 
 export const runtime = "nodejs";
@@ -51,6 +51,42 @@ function extractProducts(text: string) {
   return { reply, productIds: ids.slice(0, 4) };
 }
 
+/**
+ * A one-line summary of the turn for the store dashboard: did the shopper get
+ * products, a policy answer, or nothing (a demand gap the owner should see)?
+ */
+export type Insight = { kind: "products" | "policy" | "gap" | "chat"; topic?: string; need?: string };
+
+function aiInsight(trace: Trace, productIds: string[]): Insight {
+  const topic = trace.topics[0];
+  if (productIds.length) return { kind: "products", topic };
+  if (trace.searches.length) return { kind: "gap", need: trace.searches[0].query };
+  if (topic) return { kind: "policy", topic };
+  return { kind: "chat" };
+}
+
+// Question words around the actual request, so "do you sell perfume?" and
+// "perfume" count as the same demand gap.
+const FILLER =
+  /\b(do|does|you|u|sell|have|has|got|any|is|are|there|i|im|i'm|want|need|looking|for|to|buy|a|an|the|some|please|can|get|me|show|find|we|my)\b|عندكم|عندك|في|فيه|هل|عايز|عاوزة|عاوز|محتاج|ابغى|أريد|اريد|ممكن|لو سمحت|بتبيعوا|تبيعون|يوجد/g;
+
+function needOf(question: string) {
+  const need = question
+    .toLowerCase()
+    .replace(/[?!.,؟،]/g, " ")
+    .replace(FILLER, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return (need || question).slice(0, 60);
+}
+
+function offlineReply(question: string, locale: Locale) {
+  const { reply, productIds, kind, ...extra } = offlineAnswer(question, locale);
+  const topic = "topic" in extra ? extra.topic : undefined;
+  const insight: Insight = { kind, topic, need: kind === "gap" ? needOf(question) : undefined };
+  return { reply, productIds, insight };
+}
+
 export async function POST(req: Request) {
   let body: { messages?: unknown; locale?: string; context?: string };
   try {
@@ -64,7 +100,7 @@ export async function POST(req: Request) {
   const locale: Locale = body.locale === "ar" ? "ar" : "en";
   const context = typeof body.context === "string" ? body.context.slice(0, 120) : undefined;
   const question = history.at(-1)!.content;
-  const offline = () => offlineAnswer(question, locale);
+  const offline = () => offlineReply(question, locale);
 
   if (!providerConfig()) {
     return NextResponse.json({ ...offline(), mode: "offline", reason: "no-key" });
@@ -77,9 +113,10 @@ export async function POST(req: Request) {
   }
 
   try {
-    const text = await askModel(history, locale, context);
+    const { text, trace } = await askModel(history, locale, context);
     if (!text) throw new ProviderError(502, "Empty reply");
-    return NextResponse.json({ ...extractProducts(text), mode: "ai", remaining });
+    const answer = extractProducts(text);
+    return NextResponse.json({ ...answer, insight: aiInsight(trace, answer.productIds), mode: "ai", remaining });
   } catch (err) {
     const status = err instanceof ProviderError ? err.status : 500;
     console.error("[assistant] provider error", status, err instanceof Error ? err.message : err);

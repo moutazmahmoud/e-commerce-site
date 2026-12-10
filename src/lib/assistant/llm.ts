@@ -110,7 +110,10 @@ function systemPrompt(locale: Locale, context?: string) {
     .join("\n");
 }
 
-function runTool(call: ToolCall, locale: Locale) {
+/** What the model looked up while answering; the store dashboard reads it. */
+export type Trace = { searches: { query: string; count: number }[]; topics: string[] };
+
+function runTool(call: ToolCall, locale: Locale, trace: Trace) {
   let args: Record<string, unknown> = {};
   try {
     args = JSON.parse(call.function.arguments || "{}");
@@ -119,10 +122,12 @@ function runTool(call: ToolCall, locale: Locale) {
   }
   if (call.function.name === "search_products") {
     const results = rankProducts(args as SearchArgs).map(({ p, score }) => ({ ...forModel(p, locale), relevance: score }));
+    trace.searches.push({ query: String(args.query ?? "").slice(0, 60), count: results.length });
     return results.length ? { results } : { results: [], note: "No products match these filters." };
   }
   if (call.function.name === "get_store_info") {
     const text = getStoreInfo(args.topic as InfoTopic, locale);
+    if (text) trace.topics.push(String(args.topic));
     return text ? { topic: args.topic, policy: text } : { error: "Unknown topic" };
   }
   return { error: "Unknown tool" };
@@ -163,6 +168,7 @@ async function converse(
   context?: string,
 ) {
   const messages: ApiMessage[] = [{ role: "system", content: systemPrompt(locale, context) }, ...history];
+  const trace: Trace = { searches: [], topics: [] };
 
   for (let round = 0; round < 4; round++) {
     const res = await fetch(`${cfg.baseUrl}/chat/completions`, {
@@ -192,13 +198,13 @@ async function converse(
       messages.push({ role: "assistant", content: msg.content ?? null, tool_calls: msg.tool_calls });
       for (const call of msg.tool_calls as ToolCall[]) {
         console.info("[assistant]", model, "tool", call.function.name, call.function.arguments);
-        messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(runTool(call, locale)) });
+        messages.push({ role: "tool", tool_call_id: call.id, content: JSON.stringify(runTool(call, locale, trace)) });
       }
       continue;
     }
     const text = String(msg.content ?? "").trim();
     if (!text) throw new ProviderError(502, "Empty reply");
-    return text;
+    return { text, trace };
   }
   throw new ProviderError(502, "Too many tool rounds");
 }

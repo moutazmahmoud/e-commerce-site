@@ -32,12 +32,13 @@ export function offlineAnswer(question: string, locale: Locale) {
         ? "أهلًا! قل لي ماذا تبحث عنه، مثل: هدية لشخص يحب الجري بأقل من 150 دولارًا، أو اسأل عن الشحن والإرجاع."
         : "Hi! Tell me what you're shopping for, for example a gift for a runner under $150, or ask about shipping and returns.",
       productIds: [],
+      kind: "chat" as const,
     };
   }
 
   const topic = detectTopic(question);
   if (topic) {
-    return { reply: getStoreInfo(topic, locale) ?? "", productIds: [] };
+    return { reply: getStoreInfo(topic, locale) ?? "", productIds: [], kind: "policy" as const, topic };
   }
 
   const category = Object.entries(CATEGORY_WORDS).find(([, words]) =>
@@ -51,6 +52,7 @@ export function offlineAnswer(question: string, locale: Locale) {
         ? "لم أجد منتجات بهذه المواصفات. جرّب ميزانية أعلى أو صف ما تحتاجه بطريقة أخرى."
         : "I couldn't find products that match. Try a higher budget or describe what you need differently.",
       productIds: [],
+      kind: "gap" as const,
     };
   }
   const lines = results.map((p) =>
@@ -59,5 +61,6 @@ export function offlineAnswer(question: string, locale: Locale) {
   return {
     reply: (ar ? "هذه أقرب المنتجات لطلبك:\n" : "Here are the closest matches:\n") + lines.join("\n"),
     productIds: results.map((p) => p.id),
+    kind: "products" as const,
   };
 }

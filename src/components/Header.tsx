@@ -62,6 +62,7 @@ export default function Header() {
     { href: "/wishlist", label: tNav("wishlist") },
     { href: "/about", label: tNav("about") },
     { href: "/contact", label: tNav("contact") },
+    { href: "/dashboard", label: tNav("dashboard") },
   ];
 
   return (
