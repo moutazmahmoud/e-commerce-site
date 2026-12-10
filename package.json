@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "prebuild": "node scripts/rag.mjs",
+    "prebuild": "node scripts/prune-for-vercel.mjs && node scripts/rag.mjs",
     "rag:index": "node scripts/rag.mjs"
   },
   "dependencies": {
