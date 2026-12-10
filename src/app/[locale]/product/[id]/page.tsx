@@ -88,7 +88,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     },
     offers: {
       "@type": "Offer",
-      url: `https://shopmate-ai.vercel.app/${locale}/product/${product.id}`,
+      url: `https://shopmate-ai-store.vercel.app/${locale}/product/${product.id}`,
       priceCurrency: "USD",
       price: product.price,
       availability: product.inStock
@@ -105,19 +105,19 @@ export default async function ProductPage({ params }: ProductPageProps) {
         "@type": "ListItem",
         position: 1,
         name: locale === "ar" ? "الرئيسية" : "Home",
-        item: `https://shopmate-ai.vercel.app/${locale}`,
+        item: `https://shopmate-ai-store.vercel.app/${locale}`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: product.category,
-        item: `https://shopmate-ai.vercel.app/${locale}/category/${product.category.toLowerCase()}`,
+        item: `https://shopmate-ai-store.vercel.app/${locale}/category/${product.category.toLowerCase()}`,
       },
       {
         "@type": "ListItem",
         position: 3,
         name: name,
-        item: `https://shopmate-ai.vercel.app/${locale}/product/${product.id}`,
+        item: `https://shopmate-ai-store.vercel.app/${locale}/product/${product.id}`,
       },
     ],
   };

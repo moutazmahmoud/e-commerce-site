@@ -85,13 +85,13 @@ export default async function CategoryPage({ params }: Props) {
         "@type": "ListItem",
         position: 1,
         name: locale === "ar" ? "الرئيسية" : "Home",
-        item: `https://shopmate-ai.vercel.app/${locale}`,
+        item: `https://shopmate-ai-store.vercel.app/${locale}`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: name,
-        item: `https://shopmate-ai.vercel.app/${locale}/category/${slug}`,
+        item: `https://shopmate-ai-store.vercel.app/${locale}/category/${slug}`,
       },
     ],
   };

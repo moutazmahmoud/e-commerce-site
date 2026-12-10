@@ -30,7 +30,7 @@ export async function generateMetadata({
   const t = messages.HomePage;
 
   const title = "ShopMate";
-  const siteUrl = "https://shopmate-ai.vercel.app";
+  const siteUrl = "https://shopmate-ai-store.vercel.app";
   const description = t.description;
 
   return {
@@ -43,7 +43,7 @@ export async function generateMetadata({
     openGraph: {
       title: title,
       description: description,
-      url: `https://shopmate-ai.vercel.app/${locale}`,
+      url: `https://shopmate-ai-store.vercel.app/${locale}`,
       siteName: title,
       locale: locale,
       type: "website",

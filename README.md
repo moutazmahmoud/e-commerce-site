@@ -2,7 +2,7 @@
 
 A bilingual (English / Arabic) e-commerce store with a built-in AI shopping assistant. Shoppers describe what they need in their own words ("a gift for a runner under $150"), and the assistant searches the real catalog, explains its picks and lets them add products to the cart from the chat.
 
-**Live demo:** https://shopmate-ai.vercel.app
+**Live demo:** https://shopmate-ai-store.vercel.app
 
 ![ShopMate home page with the assistant open](docs/screenshots/chat-gift.jpg)
 
