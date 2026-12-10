@@ -1,7 +1,0 @@
-{
-  "build": {
-    "env": {
-      "VERCEL_ANALYZE_BUILD_OUTPUT": "1"
-    }
-  }
-}
