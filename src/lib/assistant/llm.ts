@@ -125,7 +125,11 @@ async function runTool(call: ToolCall, locale: Locale, trace: Trace) {
     const results = await searchHelpCenter(String(args.query ?? ""));
     if (results.length) {
       trace.topics.push(results[0].topic);
-      for (const r of results) if (!trace.sources.includes(r.source)) trace.sources.push(r.source);
+      // The model still sees every section, but only sections about as relevant
+      // as the best one are cited, so a side match doesn't show up as a source.
+      for (const r of results) {
+        if (r.score >= results[0].score - 0.08 && !trace.sources.includes(r.source)) trace.sources.push(r.source);
+      }
     }
     return results.length
       ? { results: results.map(({ source, section, text, score }) => ({ source, section, text, score })) }
