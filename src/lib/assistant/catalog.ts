@@ -89,7 +89,14 @@ export type SearchArgs = {
   limit?: number;
 };
 
-export function searchProducts({ query = "", category, max_price, min_price, limit = 4 }: SearchArgs) {
+const CHEAP = /\b(cheap|budget|affordable|inexpensive)\b|رخيص|ارخص|اقتصادي/;
+
+/**
+ * Ranks products against the query. Name matches count most, then tags, then
+ * category and description. Weak matches are dropped instead of padding the
+ * list, so the model never sees unrelated filler.
+ */
+export function rankProducts({ query = "", category, max_price, min_price, limit = 6 }: SearchArgs) {
   const want = terms(query);
   const cat = CATEGORIES.find((c) => c === category?.toLowerCase());
   const scored = CATALOG.filter(
@@ -99,23 +106,40 @@ export function searchProducts({ query = "", category, max_price, min_price, lim
       (min_price === undefined || p.price >= min_price),
   ).map((p) => {
     const tags = (p.tags ?? []).map(normalize);
-    const hay = normalize(`${p.name_en} ${p.name_ar} ${p.description_en} ${p.category}`);
+    const name = normalize(`${p.name_en} ${p.name_ar}`).split(/[^\p{L}\p{N}]+/u);
+    const desc = normalize(`${p.description_en} ${p.description_ar}`);
     let score = 0;
     for (const w of want) {
+      if (name.some((n) => n === w || n.replace(/s$/, "") === w)) score += 4;
       if (tags.some((t) => t === w || t.split(" ").includes(w))) score += 3;
       else if (w === p.category) score += 2;
-      else if (hay.includes(w)) score += 1;
+      else if (desc.includes(w)) score += 1;
     }
     if (!p.inStock) score -= 1;
     return { p, score };
   });
 
-  const matched = scored.filter((s) => s.score > 0);
-  const pool = want.length && matched.length ? matched : scored;
-  return pool
-    .sort((a, b) => b.score - a.score || Number(b.p.inStock) - Number(a.p.inStock))
-    .slice(0, Math.min(Math.max(limit, 1), 6))
-    .map((s) => s.p);
+  const cheapFirst = CHEAP.test(normalize(query));
+  const byScore = (a: { p: Product; score: number }, b: { p: Product; score: number }) =>
+    b.score - a.score ||
+    Number(b.p.inStock) - Number(a.p.inStock) ||
+    (cheapFirst ? a.p.price - b.p.price : 0);
+
+  const max = Math.min(Math.max(limit, 1), 8);
+  const top = Math.max(0, ...scored.map((s) => s.score));
+
+  // Nothing to match on (e.g. "show me something under $30"): list by filters.
+  if (!want.length || top <= 0) {
+    return want.length && !cheapFirst
+      ? []
+      : scored.sort((a, b) => (cheapFirst ? a.p.price - b.p.price : byScore(a, b))).slice(0, max);
+  }
+  const floor = Math.max(2, top * 0.4);
+  return scored.filter((s) => s.score >= floor).sort(byScore).slice(0, max);
+}
+
+export function searchProducts(args: SearchArgs) {
+  return rankProducts(args).map((s) => s.p);
 }
 
 /** Compact product shape that is sent to the language model. */
